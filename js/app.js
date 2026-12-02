@@ -447,20 +447,29 @@
 
     // 2. Subcategory Filter
     if (state.filters.subcat !== 'all') {
+      const SUBCAT_ALIASES = {
+        'comfort by pretty': ['comfort by pretty', 'pretty'],
+        'new bio transparent': ['new bio transparent', 'new bio']
+      };
+      const targetSubcat = state.filters.subcat.toLowerCase();
+      const matchTargets = SUBCAT_ALIASES[targetSubcat] || [targetSubcat];
+
       list = list.filter(p => {
-        const shape = p.specs?.shape || '';
-        const kind = p.specs?.kind || '';
-        const coating = p.specs?.coating || '';
-        const type = p.type || '';
-        const subcat = p.specs?.subcat || p.subcat || '';
-        const brand = p.specs?.brand || '';
-        const targetSubcat = state.filters.subcat.toLowerCase();
-        return shape.includes(state.filters.subcat) ||
-               kind.includes(state.filters.subcat) ||
-               coating.includes(state.filters.subcat) ||
-               type.includes(state.filters.subcat) ||
-               subcat.toLowerCase().includes(targetSubcat) ||
-               brand.toLowerCase().includes(targetSubcat);
+        const shape = (p.specs?.shape || '').toLowerCase();
+        const kind = (p.specs?.kind || '').toLowerCase();
+        const coating = (p.specs?.coating || '').toLowerCase();
+        const type = (p.type || '').toLowerCase();
+        const subcat = (p.specs?.subcat || p.subcat || '').toLowerCase();
+        const brand = (p.specs?.brand || '').toLowerCase();
+
+        return matchTargets.some(t =>
+          shape.includes(t) ||
+          kind.includes(t) ||
+          coating.includes(t) ||
+          type.includes(t) ||
+          subcat.includes(t) ||
+          brand.includes(t)
+        );
       });
     }
 
