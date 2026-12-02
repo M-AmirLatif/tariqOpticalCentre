@@ -3669,12 +3669,18 @@ html, body {
 }
 
 .header-actions .btn:not(.menu-toggle-btn) {
-  display: inline-flex !important;
+  display: inline-flex;
   align-items: center !important;
   justify-content: center !important;
   line-height: 1 !important;
   text-align: center !important;
   box-sizing: border-box !important;
+}
+
+@media (max-width: 1079px) {
+  .site-header .header-actions .conf-phone-primary {
+    display: none !important;
+  }
 }
 
 .header-actions .btn-icon,
