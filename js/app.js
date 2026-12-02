@@ -369,6 +369,9 @@
       const isActive = btn.textContent.includes(SHOP_CONFIG.categories.find(c => c.id === catId)?.name || '');
       btn.classList.toggle('active', isActive);
       btn.setAttribute('aria-selected', isActive ? 'true' : 'false');
+      if (isActive) {
+        btn.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+      }
     });
 
     renderSubcatChips();
@@ -652,16 +655,11 @@
         `}
       </div>
 
-      <!-- Collapsible Details Accordion -->
-      <div class="product-details-accordion">
-        <button type="button" class="btn btn-details-toggle" aria-expanded="false" data-id="${product.id}" aria-label="تفصیلات دیکھیں یا چھپائیں">
-          <span class="toggle-text">تفصیلات دیکھیں</span>
-          <span class="toggle-icon" aria-hidden="true">▼</span>
-        </button>
-        <div class="product-specs-collapse" id="specs-box-${product.id}">
-          ${renderSpecsTable(product)}
-        </div>
-      </div>
+      <!-- Dedicated View Full Specs Button (Opens Lightbox Modal) -->
+      <button type="button" class="btn btn-view-specs" data-action="view-specs" aria-label="مکمل تفصیلات دیکھیں">
+        <span>📋</span>
+        <span>مکمل تفصیلات دیکھیں</span>
+      </button>
 
       <div class="card-actions">
         ${renderCardActionButton(product, cartQty, isInStock)}
@@ -671,32 +669,20 @@
       </div>
     `;
 
-    // Bind Image & Title Click to Lightbox
+    // Bind Image, Title & View Specs Button to Lightbox
     const imgBox = card.querySelector('.product-image-container');
     const titleEl = card.querySelector('.product-name');
+    const viewSpecsBtn = card.querySelector('[data-action="view-specs"]');
     const openLightboxHandler = () => openLightbox(index);
 
     imgBox.addEventListener('click', openLightboxHandler);
     imgBox.addEventListener('keydown', (e) => { if (e.key === 'Enter') openLightboxHandler(); });
     titleEl.addEventListener('click', openLightboxHandler);
     titleEl.addEventListener('keydown', (e) => { if (e.key === 'Enter') openLightboxHandler(); });
-
-    // Bind Details Toggle Accordion
-    const toggleBtn = card.querySelector('.btn-details-toggle');
-    const collapseBox = card.querySelector('.product-specs-collapse');
-    if (toggleBtn && collapseBox) {
-      toggleBtn.addEventListener('click', (e) => {
+    if (viewSpecsBtn) {
+      viewSpecsBtn.addEventListener('click', (e) => {
         e.stopPropagation();
-        const isOpen = collapseBox.classList.contains('is-open');
-        if (isOpen) {
-          collapseBox.classList.remove('is-open');
-          toggleBtn.setAttribute('aria-expanded', 'false');
-          toggleBtn.querySelector('.toggle-text').textContent = 'تفصیلات دیکھیں';
-        } else {
-          collapseBox.classList.add('is-open');
-          toggleBtn.setAttribute('aria-expanded', 'true');
-          toggleBtn.querySelector('.toggle-text').textContent = 'تفصیلات چھپائیں';
-        }
+        openLightboxHandler();
       });
     }
 
@@ -831,9 +817,8 @@
     if (dom.menuToggleBtn) {
       dom.menuToggleBtn.setAttribute('aria-expanded', 'true');
     }
-    document.documentElement.classList.add('drawer-locked');
-    document.body.classList.add('drawer-locked');
-    document.body.style.overflow = 'hidden';
+    document.documentElement.classList.add('drawer-locked', 'scroll-locked');
+    document.body.classList.add('drawer-locked', 'scroll-locked');
   }
 
   function closeDrawer() {
@@ -849,7 +834,10 @@
     }
     document.documentElement.classList.remove('drawer-locked');
     document.body.classList.remove('drawer-locked');
-    document.body.style.overflow = '';
+    if (!state.lightbox.isOpen && !dom.orderModalOverlay?.classList.contains('active')) {
+      document.documentElement.classList.remove('scroll-locked');
+      document.body.classList.remove('scroll-locked');
+    }
   }
 
   function toggleDrawer() {
@@ -930,8 +918,8 @@
       dom.orderModalOverlay.style.display = 'flex';
       void dom.orderModalOverlay.offsetWidth;
       dom.orderModalOverlay.classList.add('active');
-      document.documentElement.classList.add('order-modal-open');
-      document.body.classList.add('order-modal-open');
+      document.documentElement.classList.add('order-modal-open', 'scroll-locked');
+      document.body.classList.add('order-modal-open', 'scroll-locked');
 
       // Sync inputs from page to modal if user already typed on page
       const pageName = document.getElementById('order-name');
@@ -964,6 +952,10 @@
       dom.orderModalOverlay.classList.remove('active');
       document.documentElement.classList.remove('order-modal-open');
       document.body.classList.remove('order-modal-open');
+      if (!state.lightbox.isOpen && !dom.mobileNavDrawer?.classList.contains('active')) {
+        document.documentElement.classList.remove('scroll-locked');
+        document.body.classList.remove('scroll-locked');
+      }
       setTimeout(() => {
         if (!dom.orderModalOverlay.classList.contains('active')) {
           dom.orderModalOverlay.style.display = 'none';
@@ -1442,10 +1434,11 @@
       dom.lightboxOverlay.style.display = 'flex';
       setTimeout(() => {
         dom.lightboxOverlay.classList.add('active');
-        dom.lightboxCloseBtn?.focus();
+        dom.lightboxCloseBtn?.focus({ preventScroll: true });
       }, 10);
     }
-    document.body.style.overflow = 'hidden';
+    document.documentElement.classList.add('scroll-locked');
+    document.body.classList.add('scroll-locked');
   }
 
   function closeLightbox() {
@@ -1458,9 +1451,12 @@
         }
       }, 250);
     }
-    document.body.style.overflow = '';
-    if (state.lightbox.lastFocusedElement) {
-      state.lightbox.lastFocusedElement.focus();
+    if (!dom.orderModalOverlay?.classList.contains('active') && !dom.mobileNavDrawer?.classList.contains('active')) {
+      document.documentElement.classList.remove('scroll-locked');
+      document.body.classList.remove('scroll-locked');
+    }
+    if (state.lightbox.lastFocusedElement && typeof state.lightbox.lastFocusedElement.focus === 'function') {
+      state.lightbox.lastFocusedElement.focus({ preventScroll: true });
     }
   }
 
@@ -1540,10 +1536,10 @@
 
   // Setup Event Listeners
   function setupEventListeners() {
-    // Theme Toggle
-    if (dom.themeToggle) {
-      dom.themeToggle.addEventListener('click', toggleTheme);
-    }
+    // Theme Toggle (Header + Mobile Drawer)
+    document.querySelectorAll('.theme-toggle-btn').forEach(btn => {
+      btn.addEventListener('click', toggleTheme);
+    });
 
     // Search Input
     if (dom.searchInput) {
@@ -1650,6 +1646,12 @@
       dom.lightboxOverlay.addEventListener('click', (e) => {
         if (e.target === dom.lightboxOverlay) closeLightbox();
       });
+      dom.lightboxOverlay.addEventListener('wheel', (e) => {
+        if (e.target === dom.lightboxOverlay) e.preventDefault();
+      }, { passive: false });
+      dom.lightboxOverlay.addEventListener('touchmove', (e) => {
+        if (e.target === dom.lightboxOverlay) e.preventDefault();
+      }, { passive: false });
     }
 
     // Mobile Drawer Toggle
@@ -1682,6 +1684,12 @@
       dom.orderModalOverlay.addEventListener('click', (e) => {
         if (e.target === dom.orderModalOverlay) closeOrderModal();
       });
+      dom.orderModalOverlay.addEventListener('wheel', (e) => {
+        if (e.target === dom.orderModalOverlay) e.preventDefault();
+      }, { passive: false });
+      dom.orderModalOverlay.addEventListener('touchmove', (e) => {
+        if (e.target === dom.orderModalOverlay) e.preventDefault();
+      }, { passive: false });
     }
     if (dom.modalPrescriptionInput) {
       dom.modalPrescriptionInput.addEventListener('change', (e) => {
@@ -1713,12 +1721,14 @@
         if (!targetId) return;
 
         // Open dedicated order window if clicking on order / cart buttons
-        if (targetId === 'order-section' || link.classList.contains('cart-icon-btn') || link.classList.contains('drawer-link-highlight')) {
+        if (targetId === 'order-section' || link.classList.contains('cart-icon-btn')) {
           e.preventDefault();
           closeDrawer();
           openOrderModal();
           return;
         }
+
+        closeDrawer();
 
         const cat = link.getAttribute('data-cat');
         if (cat) {
@@ -1728,12 +1738,21 @@
         const targetEl = document.getElementById(targetId);
         if (targetEl) {
           e.preventDefault();
-          targetEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          const headerHeight = document.querySelector('.site-header')?.offsetHeight || 72;
+          const targetTop = targetEl.getBoundingClientRect().top + window.scrollY - headerHeight - 16;
+          window.scrollTo({ top: Math.max(0, targetTop), behavior: 'smooth' });
+
+          if (targetId === 'prescription-card-box') {
+            targetEl.classList.remove('highlight-pulse');
+            void targetEl.offsetWidth;
+            targetEl.classList.add('highlight-pulse');
+            setTimeout(() => targetEl.classList.remove('highlight-pulse'), 3000);
+          }
+
           if (history.pushState) {
             history.pushState(null, null, `#${targetId}`);
           }
         }
-        closeDrawer();
       });
     });
 
