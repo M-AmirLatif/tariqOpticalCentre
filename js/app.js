@@ -330,7 +330,7 @@
 
     // Fallback to static products.json
     try {
-      const res = await fetch('products.json?v=20261124_1605');
+      const res = await fetch('products.json?v=20261202_2120');
       if (!res.ok) throw new Error(`HTTP error! status: ${res.status}`);
       const data = await res.json();
       state.allProducts = Array.isArray(data) ? data : [];
