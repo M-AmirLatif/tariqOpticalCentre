@@ -305,7 +305,8 @@ img {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  height: var(--header-height);
+  min-height: var(--header-height);
+  padding: 0.4rem 0;
   gap: 1rem;
 }
 
@@ -329,6 +330,7 @@ img {
 .brand-text {
   display: flex;
   flex-direction: column;
+  gap: 0.3rem;
   flex-shrink: 0 !important;
   min-width: fit-content !important;
 }
@@ -336,7 +338,7 @@ img {
 .brand-title {
   font-family: var(--font-heading);
   font-size: clamp(1.05rem, 2.2vw, 1.35rem);
-  line-height: 1.6;
+  line-height: 1.85;
   color: var(--heading);
   font-weight: 700;
   white-space: nowrap;
@@ -357,7 +359,8 @@ img {
 .brand-sub {
   font-size: 0.8rem;
   color: var(--muted);
-  line-height: 1.1;
+  line-height: 1.35;
+  margin-top: 2px;
 }
 
 .header-actions {
