@@ -307,15 +307,40 @@
     return out;
   }
 
+  const SOLID_BLACK_COLORS = new Set([
+    'بلیک',
+    'بلیک گلوسی',
+    'بلیک میٹ',
+    'بلیک رم لیس',
+    'بلیک (b2 black)',
+    'جیٹ بلیک (z black)',
+    'بلیک گلوسی (black glossy)'
+  ]);
+
   function normalizeProductFromSupabase(p) {
     const specs = Object.assign({}, p.specs || {});
+    let gender = p.gender || 'سب کے لیے';
+    if (gender === 'زنانہ') gender = 'لیڈیز';
+    if (specs.gender === 'زنانہ') specs.gender = 'لیڈیز';
+
     if (p.cat === 'frame' || p.cat === 'sun') {
       if (specs.color) specs.color = standardizeColorText(specs.color);
       if (specs.lensColor) specs.lensColor = standardizeColorText(specs.lensColor);
       if (p.code === 'F-202' || p.code === 'F-204') specs.color = 'گولڈن (Golden)';
       if (p.code === 'S-215') specs.color = 'گولڈن / سن ٹچ گرے (Golden / Sun Touch Grey)';
       if (p.code === 'F-107' && specs.shape === 'بچوں کے') specs.shape = 'گول (بچوں کے)';
+
+      const colLower = (specs.color || '').toLowerCase();
+      const nameLower = ((p.name || '') + ' ' + (p.name_en || p.nameEn || '')).toLowerCase();
+      if (colLower.includes('پنک') || colLower.includes('pink') || nameLower.includes('پنک') || nameLower.includes('pink')) {
+        gender = 'لیڈیز';
+        specs.gender = 'لیڈیز';
+      } else if (SOLID_BLACK_COLORS.has(colLower) && gender === 'سب کے لیے') {
+        gender = 'مردانہ';
+        specs.gender = 'مردانہ';
+      }
     }
+
     return {
       id: p.id,
       cat: p.cat,
@@ -324,7 +349,7 @@
       name: p.name,
       nameEn: p.name_en || p.nameEn || '',
       price: typeof p.price === 'string' ? parseFloat(p.price) : p.price,
-      gender: p.gender || 'سب کے لیے',
+      gender,
       img: p.img,
       stock: p.stock || (p.in_stock ? 'موجود ہے' : 'ختم ہے'),
       inStock: p.in_stock !== false,
@@ -376,7 +401,7 @@
 
     // Fallback to static products.json
     try {
-      const res = await fetch('products.json?v=20261213_1135');
+      const res = await fetch('products.json?v=20261213_1140');
       if (!res.ok) throw new Error(`HTTP error! status: ${res.status}`);
       const data = await res.json();
       state.allProducts = Array.isArray(data) ? data : [];
@@ -470,7 +495,7 @@
       colors.forEach(c => {
         const opt = document.createElement('option');
         opt.value = c;
-        opt.textContent = `فریم رنگ: ${c}`;
+        opt.textContent = `فریم کلر: ${c}`;
         dom.filterColor.appendChild(opt);
       });
     }
@@ -1047,7 +1072,7 @@
       card.className = 'cart-item-card';
 
       const specTags = [];
-      if (item.specs?.color) specTags.push(`<span class="cart-item-spec-pill">فریم رنگ: ${escapeHtml(item.specs.color)}</span>`);
+      if (item.specs?.color) specTags.push(`<span class="cart-item-spec-pill">فریم کلر: ${escapeHtml(item.specs.color)}</span>`);
       if (item.specs?.size) specTags.push(`<span class="cart-item-spec-pill">سائز: ${escapeHtml(item.specs.size)}</span>`);
       if (item.specs?.coating) specTags.push(`<span class="cart-item-spec-pill">کوٹنگ: ${escapeHtml(item.specs.coating)}</span>`);
 
@@ -1192,7 +1217,7 @@
     let msg = `السلام علیکم طارق آپٹیکل سنٹر!\nمیں اس پروڈکٹ کے بارے میں معلوم کرنا چاہتا ہوں:\n\n`;
     msg += `• پروڈکٹ: ${product.name}\n`;
     msg += `• کوڈ: ${code}\n`;
-    if (color) msg += `• فریم رنگ: ${color}\n`;
+    if (color) msg += `• فریم کلر: ${color}\n`;
     if (size) msg += `• تفصیل: ${size}\n`;
     if (product.price > 0) {
       msg += `• دکھائی گئی قیمت: Rs ${product.price}\n`;
@@ -1283,7 +1308,7 @@
         }
 
         msg += `${lineNum}. ${item.name} – کوڈ ${code}\n`;
-        msg += `   فریم رنگ: ${color}${size ? ` | تفصیل: ${size}` : ''}\n`;
+        msg += `   فریم کلر: ${color}${size ? ` | تفصیل: ${size}` : ''}\n`;
         if (item.price > 0) {
           msg += `   تعداد: ${item.qty} × Rs ${item.price} = Rs ${linePrice}\n\n`;
         } else {
@@ -1410,7 +1435,7 @@
         }
 
         msg += `${lineNum}. ${item.name} – کوڈ ${code}\n`;
-        msg += `   فریم رنگ: ${color}${size ? ` | تفصیل: ${size}` : ''}\n`;
+        msg += `   فریم کلر: ${color}${size ? ` | تفصیل: ${size}` : ''}\n`;
         if (item.price > 0) {
           msg += `   تعداد: ${item.qty} × Rs ${item.price} = Rs ${linePrice}\n\n`;
         } else {

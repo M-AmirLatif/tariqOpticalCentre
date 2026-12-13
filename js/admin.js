@@ -700,10 +700,10 @@
     frame: [
       { key: "size", label: "سائز (Size)", placeholder: "مثال: 52" },
       { key: "sideLength", label: "ڈنڈی لمبائی (Side Length)", placeholder: "مثال: 140" },
-      { key: "material", label: "میٹریل و رنگ (Material & Color)", placeholder: "مثال: TR90 کالا, میٹل گولڈن" }
+      { key: "material", label: "میٹریل و کلر (Material & Color)", placeholder: "مثال: TR90 بلیک, میٹل گولڈن" }
     ],
     sun: [
-      { key: "color", label: "فریم رنگ (Frame Color)", placeholder: "مثال: B2 Black, Brown" },
+      { key: "color", label: "فریم کلر (Frame Color)", placeholder: "مثال: B2 Black, Brown" },
       { key: "uv", label: "تحفظ (UV Protection)", placeholder: "مثال: 100% UV Protection" }
     ],
     contact: [

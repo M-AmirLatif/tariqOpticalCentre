@@ -101,7 +101,7 @@ const SHOP_CONFIG = {
     frame: [
       { key: "code", label: "ماڈل کوڈ" },
       { key: "brand", label: "برانڈ" },
-      { key: "color", label: "فریم رنگ" },
+      { key: "color", label: "فریم کلر" },
       { key: "gender", label: "کس کے لیے" },
       { key: "material", label: "میٹریل" },
       { key: "shape", label: "شکل" },
@@ -114,9 +114,9 @@ const SHOP_CONFIG = {
     sun: [
       { key: "code", label: "ماڈل کوڈ" },
       { key: "brand", label: "برانڈ" },
-      { key: "color", label: "فریم رنگ" },
+      { key: "color", label: "فریم کلر" },
       { key: "gender", label: "کس کے لیے" },
-      { key: "lensColor", label: "شیشے کا رنگ" },
+      { key: "lensColor", label: "شیشے کا کلر" },
       { key: "polarized", label: "پولرائزڈ" },
       { key: "uv", label: "UV تحفظ" },
       { key: "frameMaterial", label: "فریم میٹریل" },
@@ -151,7 +151,7 @@ const SHOP_CONFIG = {
       { key: "axis", label: "ایکسس (Axis)" },
       { key: "material", label: "میٹریل" },
       { key: "schedule", label: "استعمال کی مدت" },
-      { key: "color", label: "رنگ / شیڈز" },
+      { key: "color", label: "کلر / شیڈز" },
       { key: "condition", label: "حالت" },
       { key: "stock", label: "دستیابی" },
       { key: "note", label: "اضافی تفصیلات" }
