@@ -101,7 +101,7 @@ const SHOP_CONFIG = {
     frame: [
       { key: "code", label: "ماڈل کوڈ" },
       { key: "brand", label: "برانڈ" },
-      { key: "color", label: "رنگ" },
+      { key: "color", label: "فریم رنگ" },
       { key: "gender", label: "کس کے لیے" },
       { key: "material", label: "میٹریل" },
       { key: "shape", label: "شکل" },

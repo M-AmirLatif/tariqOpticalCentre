@@ -269,7 +269,53 @@
     return null;
   }
 
+  const COLOR_ROMAN_MAP = [
+    ['کالا (بلیک گلوسی)', 'بلیک گلوسی (Black Glossy)'],
+    ['کالا (B2 Black)', 'بلیک (B2 Black)'],
+    ['کالا گلوسی', 'بلیک گلوسی'],
+    ['کالا میٹ', 'بلیک میٹ'],
+    ['کالا رم لیس', 'بلیک رم لیس'],
+    ['کالا', 'بلیک'],
+    ['شاہی نیلا شفاف', 'شاہی بلیو شفاف'],
+    ['شاہی نیلا', 'شاہی بلیو'],
+    ['نیلا شفاف', 'بلیو شفاف'],
+    ['نیلا و شفاف', 'بلیو و شفاف'],
+    ['نیلا اور شفاف', 'بلیو اور شفاف'],
+    ['نیلا و سلور', 'بلیو و سلور'],
+    ['نیلا و بلیک', 'بلیو و بلیک'],
+    ['نیلا', 'بلیو'],
+    ['گلابی شفاف', 'پنک شفاف'],
+    ['گلابی شیڈ', 'پنک شیڈ'],
+    ['گلابی', 'پنک'],
+    ['سرخ شفاف (روبی ریڈ)', 'روبی ریڈ شفاف (Ruby Red)'],
+    ['سرخ', 'ریڈ'],
+    ['سبز و بلیک و براؤن', 'گرین، بلیک و براؤن'],
+    ['سبز و کالا و براؤن', 'گرین، بلیک و براؤن'],
+    ['سبز', 'گرین'],
+    ['سرمئی', 'گرے'],
+    ['سفید', 'وائٹ']
+  ];
+
+  function standardizeColorText(text) {
+    if (!text) return text;
+    let out = String(text);
+    for (const [oldWord, newWord] of COLOR_ROMAN_MAP) {
+      if (out.includes(oldWord)) {
+        out = out.split(oldWord).join(newWord);
+      }
+    }
+    return out;
+  }
+
   function normalizeProductFromSupabase(p) {
+    const specs = Object.assign({}, p.specs || {});
+    if (p.cat === 'frame' || p.cat === 'sun') {
+      if (specs.color) specs.color = standardizeColorText(specs.color);
+      if (specs.lensColor) specs.lensColor = standardizeColorText(specs.lensColor);
+      if (p.code === 'F-202' || p.code === 'F-204') specs.color = 'گولڈن (Golden)';
+      if (p.code === 'S-215') specs.color = 'گولڈن / سن ٹچ گرے (Golden / Sun Touch Grey)';
+      if (p.code === 'F-107' && specs.shape === 'بچوں کے') specs.shape = 'گول (بچوں کے)';
+    }
     return {
       id: p.id,
       cat: p.cat,
@@ -283,7 +329,7 @@
       stock: p.stock || (p.in_stock ? 'موجود ہے' : 'ختم ہے'),
       inStock: p.in_stock !== false,
       featured: !!p.featured,
-      specs: p.specs || {}
+      specs
     };
   }
 
@@ -330,7 +376,7 @@
 
     // Fallback to static products.json
     try {
-      const res = await fetch('products.json?v=20261202_2120');
+      const res = await fetch('products.json?v=20261213_1135');
       if (!res.ok) throw new Error(`HTTP error! status: ${res.status}`);
       const data = await res.json();
       state.allProducts = Array.isArray(data) ? data : [];
@@ -424,7 +470,7 @@
       colors.forEach(c => {
         const opt = document.createElement('option');
         opt.value = c;
-        opt.textContent = `رنگ: ${c}`;
+        opt.textContent = `فریم رنگ: ${c}`;
         dom.filterColor.appendChild(opt);
       });
     }
@@ -1001,7 +1047,7 @@
       card.className = 'cart-item-card';
 
       const specTags = [];
-      if (item.specs?.color) specTags.push(`<span class="cart-item-spec-pill">رنگ: ${escapeHtml(item.specs.color)}</span>`);
+      if (item.specs?.color) specTags.push(`<span class="cart-item-spec-pill">فریم رنگ: ${escapeHtml(item.specs.color)}</span>`);
       if (item.specs?.size) specTags.push(`<span class="cart-item-spec-pill">سائز: ${escapeHtml(item.specs.size)}</span>`);
       if (item.specs?.coating) specTags.push(`<span class="cart-item-spec-pill">کوٹنگ: ${escapeHtml(item.specs.coating)}</span>`);
 
@@ -1146,7 +1192,7 @@
     let msg = `السلام علیکم طارق آپٹیکل سنٹر!\nمیں اس پروڈکٹ کے بارے میں معلوم کرنا چاہتا ہوں:\n\n`;
     msg += `• پروڈکٹ: ${product.name}\n`;
     msg += `• کوڈ: ${code}\n`;
-    if (color) msg += `• رنگ: ${color}\n`;
+    if (color) msg += `• فریم رنگ: ${color}\n`;
     if (size) msg += `• تفصیل: ${size}\n`;
     if (product.price > 0) {
       msg += `• دکھائی گئی قیمت: Rs ${product.price}\n`;
@@ -1237,7 +1283,7 @@
         }
 
         msg += `${lineNum}. ${item.name} – کوڈ ${code}\n`;
-        msg += `   رنگ: ${color}${size ? ` | تفصیل: ${size}` : ''}\n`;
+        msg += `   فریم رنگ: ${color}${size ? ` | تفصیل: ${size}` : ''}\n`;
         if (item.price > 0) {
           msg += `   تعداد: ${item.qty} × Rs ${item.price} = Rs ${linePrice}\n\n`;
         } else {
@@ -1364,7 +1410,7 @@
         }
 
         msg += `${lineNum}. ${item.name} – کوڈ ${code}\n`;
-        msg += `   رنگ: ${color}${size ? ` | تفصیل: ${size}` : ''}\n`;
+        msg += `   فریم رنگ: ${color}${size ? ` | تفصیل: ${size}` : ''}\n`;
         if (item.price > 0) {
           msg += `   تعداد: ${item.qty} × Rs ${item.price} = Rs ${linePrice}\n\n`;
         } else {

@@ -703,7 +703,7 @@
       { key: "material", label: "میٹریل و رنگ (Material & Color)", placeholder: "مثال: TR90 کالا, میٹل گولڈن" }
     ],
     sun: [
-      { key: "color", label: "رنگ (Color)", placeholder: "مثال: B2 Black, Brown" },
+      { key: "color", label: "فریم رنگ (Frame Color)", placeholder: "مثال: B2 Black, Brown" },
       { key: "uv", label: "تحفظ (UV Protection)", placeholder: "مثال: 100% UV Protection" }
     ],
     contact: [

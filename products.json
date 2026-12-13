@@ -14,7 +14,7 @@
     "specs": {
       "code": "F-101",
       "brand": "MK Eyewear",
-      "color": "کالا و نیلا",
+      "color": "بلیک و بلیو",
       "gender": "سب کے لیے",
       "condition": "نیا",
       "stock": "موجود ہے",
@@ -41,7 +41,7 @@
     "specs": {
       "code": "F-102",
       "brand": "MK Eyewear",
-      "color": "کالا",
+      "color": "بلیک",
       "gender": "مردانہ",
       "condition": "نیا",
       "stock": "موجود ہے",
@@ -68,7 +68,7 @@
     "specs": {
       "code": "F-103",
       "brand": "MK Eyewear",
-      "color": "کالا (بلیک گلوسی)",
+      "color": "بلیک گلوسی (Black Glossy)",
       "gender": "مردانہ",
       "condition": "نیا",
       "stock": "موجود ہے",
@@ -259,7 +259,7 @@
     "specs": {
       "code": "F-104",
       "brand": "Marie Flower",
-      "color": "سرخ شفاف (روبی ریڈ)",
+      "color": "روبی ریڈ شفاف (Ruby Red)",
       "gender": "سب کے لیے",
       "condition": "نیا",
       "stock": "موجود ہے",
@@ -345,7 +345,7 @@
       "condition": "نیا",
       "stock": "موجود ہے",
       "material": "پلاسٹک (TR90 - محفوظ بچوں کے لیے)",
-      "shape": "بچوں کے",
+      "shape": "گول (بچوں کے)",
       "size": "43-126",
       "weight": "بہت ہلکا اور لچکدار",
       "flexible": "ہاں (180° لچکدار پریمیم کوالٹی)",
@@ -367,7 +367,7 @@
     "specs": {
       "code": "F-108",
       "brand": "Superior Design",
-      "color": "کالا گلوسی",
+      "color": "بلیک گلوسی",
       "gender": "سب کے لیے",
       "condition": "نیا",
       "stock": "موجود ہے",
@@ -394,7 +394,7 @@
     "specs": {
       "code": "F-109",
       "brand": "MK Eyewear",
-      "color": "شاہی نیلا شفاف",
+      "color": "شاہی بلیو شفاف",
       "gender": "زنانہ",
       "condition": "نیا",
       "stock": "موجود ہے",
@@ -421,7 +421,7 @@
     "specs": {
       "code": "F-110",
       "brand": "Marie Flower",
-      "color": "نیلا شفاف",
+      "color": "بلیو شفاف",
       "gender": "سب کے لیے",
       "condition": "نیا",
       "stock": "موجود ہے",
@@ -448,7 +448,7 @@
     "specs": {
       "code": "F-111",
       "brand": "Marie Flower",
-      "color": "گلابی شفاف",
+      "color": "پنک شفاف",
       "gender": "زنانہ",
       "condition": "نیا",
       "stock": "موجود ہے",
@@ -475,7 +475,7 @@
     "specs": {
       "code": "F-112",
       "brand": "Marie Flower",
-      "color": "کالا و شفاف گریڈینٹ",
+      "color": "بلیک و شفاف گریڈینٹ",
       "gender": "مردانہ",
       "condition": "نیا",
       "stock": "موجود ہے",
@@ -502,7 +502,7 @@
     "specs": {
       "code": "F-113",
       "brand": "MK Eyewear",
-      "color": "نیلا اور شفاف دو رنگا",
+      "color": "بلیو اور شفاف دو رنگا",
       "gender": "سب کے لیے",
       "condition": "نیا",
       "stock": "موجود ہے",
@@ -556,7 +556,7 @@
     "specs": {
       "code": "F-115",
       "brand": "Tom Ford (S H)",
-      "color": "کالا اور امبر ٹورٹوائز",
+      "color": "بلیک اور امبر ٹورٹوائز",
       "gender": "مردانہ",
       "condition": "نیا",
       "stock": "موجود ہے",
@@ -583,7 +583,7 @@
     "specs": {
       "code": "F-116",
       "brand": "TR. Savile Row",
-      "color": "کالا میٹ",
+      "color": "بلیک میٹ",
       "gender": "مردانہ",
       "condition": "نیا",
       "stock": "موجود ہے",
@@ -610,7 +610,7 @@
     "specs": {
       "code": "F-117",
       "brand": "TR. Free Fly",
-      "color": "کالا و گرے",
+      "color": "بلیک و گرے",
       "gender": "سب کے لیے",
       "condition": "نیا",
       "stock": "موجود ہے",
@@ -664,7 +664,7 @@
     "specs": {
       "code": "F-119",
       "brand": "MT. Yeomds",
-      "color": "نیلا و سلور",
+      "color": "بلیو و سلور",
       "gender": "سب کے لیے",
       "condition": "نیا",
       "stock": "موجود ہے",
@@ -691,7 +691,7 @@
     "specs": {
       "code": "F-120",
       "brand": "SH. Suofela",
-      "color": "کالا گلوسی",
+      "color": "بلیک گلوسی",
       "gender": "مردانہ",
       "condition": "نیا",
       "stock": "موجود ہے",
@@ -745,7 +745,7 @@
     "specs": {
       "code": "F-122",
       "brand": "MT. Yeomds",
-      "color": "کالا و سلور",
+      "color": "بلیک و سلور",
       "gender": "مردانہ",
       "condition": "نیا",
       "stock": "موجود ہے",
@@ -772,7 +772,7 @@
     "specs": {
       "code": "F-123",
       "brand": "SH. Long life",
-      "color": "کالا میٹ",
+      "color": "بلیک میٹ",
       "gender": "مردانہ",
       "condition": "نیا",
       "stock": "موجود ہے",
@@ -799,7 +799,7 @@
     "specs": {
       "code": "F-124",
       "brand": "SH. Long Life",
-      "color": "کالا گلوسی",
+      "color": "بلیک گلوسی",
       "gender": "مردانہ",
       "condition": "نیا",
       "stock": "موجود ہے",
@@ -826,7 +826,7 @@
     "specs": {
       "code": "F-125",
       "brand": "TR. Free Fly",
-      "color": "کالا و سرمئی",
+      "color": "بلیک و گرے",
       "gender": "سب کے لیے",
       "condition": "نیا",
       "stock": "موجود ہے",
@@ -907,7 +907,7 @@
     "specs": {
       "code": "F-128",
       "brand": "TR. Blue",
-      "color": "نیلا و شفاف",
+      "color": "بلیو و شفاف",
       "gender": "سب کے لیے",
       "condition": "نیا",
       "stock": "موجود ہے",
@@ -934,7 +934,7 @@
     "specs": {
       "code": "F-129",
       "brand": "TR. Blue",
-      "color": "شاہی نیلا",
+      "color": "شاہی بلیو",
       "gender": "مردانہ",
       "condition": "نیا",
       "stock": "موجود ہے",
@@ -988,7 +988,7 @@
     "specs": {
       "code": "F-131",
       "brand": "TR. Savile Row",
-      "color": "کالا گلوسی",
+      "color": "بلیک گلوسی",
       "gender": "مردانہ",
       "condition": "نیا",
       "stock": "موجود ہے",
@@ -1015,7 +1015,7 @@
     "specs": {
       "code": "F-132",
       "brand": "TR. Maiauello Cat",
-      "color": "نیلا و کالا کیٹ آئی",
+      "color": "بلیو و بلیک کیٹ آئی",
       "gender": "زنانہ",
       "condition": "نیا",
       "stock": "موجود ہے",
@@ -1069,7 +1069,7 @@
     "specs": {
       "code": "F-134",
       "brand": "MT. Expect",
-      "color": "کالا و سلور میٹل",
+      "color": "بلیک و سلور میٹل",
       "gender": "سب کے لیے",
       "condition": "نیا",
       "stock": "موجود ہے",
@@ -1123,7 +1123,7 @@
     "specs": {
       "code": "F-136",
       "brand": "SH. Visage Cat",
-      "color": "گلابی اور ارغوانی",
+      "color": "پنک اور ارغوانی",
       "gender": "زنانہ",
       "condition": "نیا",
       "stock": "موجود ہے",
@@ -1177,7 +1177,7 @@
     "specs": {
       "code": "F-138",
       "brand": "TR. Tonson",
-      "color": "کالا و نیوی بلیو",
+      "color": "بلیک و نیوی بلیو",
       "gender": "مردانہ",
       "condition": "نیا",
       "stock": "موجود ہے",
@@ -1258,7 +1258,7 @@
     "specs": {
       "code": "F-141",
       "brand": "TR. Free Fly",
-      "color": "کالا و گرے میٹ",
+      "color": "بلیک و گرے میٹ",
       "gender": "سب کے لیے",
       "condition": "نیا",
       "stock": "موجود ہے",
@@ -1285,7 +1285,7 @@
     "specs": {
       "code": "F-142",
       "brand": "SH. Mark Cat",
-      "color": "کالا و ڈارک گرے",
+      "color": "بلیک و ڈارک گرے",
       "gender": "زنانہ",
       "condition": "نیا",
       "stock": "موجود ہے",
@@ -1312,7 +1312,7 @@
     "specs": {
       "code": "F-143",
       "brand": "TR. Diana Cat",
-      "color": "پیچ و گلابی شفاف",
+      "color": "پیچ و پنک شفاف",
       "gender": "زنانہ",
       "condition": "نیا",
       "stock": "موجود ہے",
@@ -1339,7 +1339,7 @@
     "specs": {
       "code": "F-144",
       "brand": "TR. Porsche",
-      "color": "کالا میٹ",
+      "color": "بلیک میٹ",
       "gender": "مردانہ",
       "condition": "نیا",
       "stock": "موجود ہے",
@@ -1420,7 +1420,7 @@
     "specs": {
       "code": "F-147",
       "brand": "TR. Mril Uveet",
-      "color": "کالا و گرے",
+      "color": "بلیک و گرے",
       "gender": "سب کے لیے",
       "condition": "نیا",
       "stock": "موجود ہے",
@@ -1474,7 +1474,7 @@
     "specs": {
       "code": "F-149",
       "brand": "TR. Parker",
-      "color": "کالا گلوسی",
+      "color": "بلیک گلوسی",
       "gender": "مردانہ",
       "condition": "نیا",
       "stock": "موجود ہے",
@@ -1555,7 +1555,7 @@
     "specs": {
       "code": "F-152",
       "brand": "MT. Jimmy Choo",
-      "color": "کالا و گولڈن",
+      "color": "بلیک و گولڈن",
       "gender": "زنانہ",
       "condition": "نیا",
       "stock": "موجود ہے",
@@ -1582,7 +1582,7 @@
     "specs": {
       "code": "F-153",
       "brand": "MT. Gol",
-      "color": "کالا و سلور",
+      "color": "بلیک و سلور",
       "gender": "سب کے لیے",
       "condition": "نیا",
       "stock": "موجود ہے",
@@ -1717,7 +1717,7 @@
     "specs": {
       "code": "F-158",
       "brand": "MT. Suofeia",
-      "color": "سلور و سرمئی",
+      "color": "سلور و گرے",
       "gender": "مردانہ",
       "condition": "نیا",
       "stock": "موجود ہے",
@@ -1771,7 +1771,7 @@
     "specs": {
       "code": "F-160",
       "brand": "MT. Prada",
-      "color": "کالا گلوسی",
+      "color": "بلیک گلوسی",
       "gender": "مردانہ",
       "condition": "نیا",
       "stock": "موجود ہے",
@@ -1798,7 +1798,7 @@
     "specs": {
       "code": "F-161",
       "brand": "MT. Toto Cat",
-      "color": "کالا و گولڈن",
+      "color": "بلیک و گولڈن",
       "gender": "زنانہ",
       "condition": "نیا",
       "stock": "موجود ہے",
@@ -2014,7 +2014,7 @@
     "specs": {
       "code": "F-169",
       "brand": "MT. Livers",
-      "color": "کالا و سلور",
+      "color": "بلیک و سلور",
       "gender": "مردانہ",
       "condition": "نیا",
       "stock": "موجود ہے",
@@ -2041,7 +2041,7 @@
     "specs": {
       "code": "F-170",
       "brand": "MT. Miu Miu Cat",
-      "color": "کالا گلوسی",
+      "color": "بلیک گلوسی",
       "gender": "زنانہ",
       "condition": "نیا",
       "stock": "موجود ہے",
@@ -2095,7 +2095,7 @@
     "specs": {
       "code": "F-172",
       "brand": "MT. 18 Years",
-      "color": "گن میٹل و کالا",
+      "color": "گن میٹل و بلیک",
       "gender": "مردانہ",
       "condition": "نیا",
       "stock": "موجود ہے",
@@ -2149,7 +2149,7 @@
     "specs": {
       "code": "F-174",
       "brand": "MT. Holunis Cat",
-      "color": "کالا و سلور",
+      "color": "بلیک و سلور",
       "gender": "زنانہ",
       "condition": "نیا",
       "stock": "موجود ہے",
@@ -2203,7 +2203,7 @@
     "specs": {
       "code": "F-176",
       "brand": "MT. TR90",
-      "color": "کالا و گرے",
+      "color": "بلیک و گرے",
       "gender": "مردانہ",
       "condition": "نیا",
       "stock": "موجود ہے",
@@ -2257,7 +2257,7 @@
     "specs": {
       "code": "F-178",
       "brand": "MT. 18 Years",
-      "color": "سلور و کالا",
+      "color": "سلور و بلیک",
       "gender": "مردانہ",
       "condition": "نیا",
       "stock": "موجود ہے",
@@ -2284,7 +2284,7 @@
     "specs": {
       "code": "F-179",
       "brand": "MT. Col 21",
-      "color": "کالا و سلور",
+      "color": "بلیک و سلور",
       "gender": "مردانہ",
       "condition": "نیا",
       "stock": "موجود ہے",
@@ -2311,7 +2311,7 @@
     "specs": {
       "code": "F-180",
       "brand": "MT. Rimless TR90",
-      "color": "کالا رم لیس",
+      "color": "بلیک رم لیس",
       "gender": "سب کے لیے",
       "condition": "نیا",
       "stock": "موجود ہے",
@@ -2782,11 +2782,11 @@
     "specs": {
       "code": "S-201",
       "brand": "WF. Deternel",
-      "color": "سبز و کالا و براؤن (Green / Black / Brown)",
+      "color": "گرین، بلیک و براؤن (Green / Black / Brown)",
       "gender": "سب کے لیے",
       "condition": "نیا",
       "stock": "موجود ہے",
-      "lensColor": "سبز و کالا و براؤن (Green / Black / Brown)",
+      "lensColor": "گرین، بلیک و براؤن (Green / Black / Brown)",
       "polarized": "ہاں (UV400)",
       "uv": "100% UV Protection (UV400)",
       "frameMaterial": "پریمیم ایسیٹیٹ و میٹل",
@@ -2898,11 +2898,11 @@
     "specs": {
       "code": "S-205",
       "brand": "Premium Protective",
-      "color": "کالا (B2 Black)",
+      "color": "بلیک (B2 Black)",
       "gender": "مردانہ",
       "condition": "نیا",
       "stock": "موجود ہے",
-      "lensColor": "کالا (B2 Black)",
+      "lensColor": "بلیک (B2 Black)",
       "polarized": "ہاں (UV400)",
       "uv": "100% UV Protection",
       "frameMaterial": "پریمیم ایسیٹیٹ و میٹل",
@@ -2927,11 +2927,11 @@
     "specs": {
       "code": "S-206",
       "brand": "Premium Quality",
-      "color": "گلابی شیڈ (Pink B2)",
+      "color": "پنک شیڈ (Pink B2)",
       "gender": "زنانہ",
       "condition": "نیا",
       "stock": "موجود ہے",
-      "lensColor": "گلابی شیڈ (Pink B2)",
+      "lensColor": "پنک شیڈ (Pink B2)",
       "polarized": "ہاں (UV400)",
       "uv": "100% UV Protection",
       "frameMaterial": "پریمیم ایسیٹیٹ و میٹل",
@@ -2956,11 +2956,11 @@
     "specs": {
       "code": "S-207",
       "brand": "Premium Quality",
-      "color": "کالا (B2 Black)",
+      "color": "بلیک (B2 Black)",
       "gender": "سب کے لیے",
       "condition": "نیا",
       "stock": "موجود ہے",
-      "lensColor": "کالا (B2 Black)",
+      "lensColor": "بلیک (B2 Black)",
       "polarized": "ہاں (UV400)",
       "uv": "100% UV Protection",
       "frameMaterial": "پریمیم ایسیٹیٹ و میٹل",
@@ -3101,11 +3101,11 @@
     "specs": {
       "code": "S-212",
       "brand": "Saint Laurent",
-      "color": "کالا (B2 Black)",
+      "color": "بلیک (B2 Black)",
       "gender": "سب کے لیے",
       "condition": "نیا",
       "stock": "موجود ہے",
-      "lensColor": "کالا (B2 Black)",
+      "lensColor": "بلیک (B2 Black)",
       "polarized": "ہاں (UV400)",
       "uv": "100% UV Protection",
       "frameMaterial": "پریمیم ایسیٹیٹ و میٹل",
@@ -3130,11 +3130,11 @@
     "specs": {
       "code": "S-213",
       "brand": "Best Sunglass",
-      "color": "کالا (B2 Black)",
+      "color": "بلیک (B2 Black)",
       "gender": "مردانہ",
       "condition": "نیا",
       "stock": "موجود ہے",
-      "lensColor": "کالا (B2 Black)",
+      "lensColor": "بلیک (B2 Black)",
       "polarized": "ہاں (UV400)",
       "uv": "100% UV Protection",
       "frameMaterial": "پریمیم ایسیٹیٹ و میٹل",
@@ -3692,7 +3692,7 @@
     "specs": {
       "code": "F-202",
       "brand": "3P. Mist Golden",
-      "color": "معیاری کلر",
+      "color": "گولڈن (Golden)",
       "gender": "سب کے لیے",
       "condition": "نیا",
       "stock": "موجود ہے",
@@ -3748,7 +3748,7 @@
     "specs": {
       "code": "F-204",
       "brand": "3P. Well well Golden",
-      "color": "معیاری کلر",
+      "color": "گولڈن (Golden)",
       "gender": "سب کے لیے",
       "condition": "نیا",
       "stock": "موجود ہے",
@@ -3864,7 +3864,7 @@
     "specs": {
       "code": "S-215",
       "brand": "Golden 3p",
-      "color": "سن ٹچ گرے (Sun Touch Grey)",
+      "color": "گولڈن / سن ٹچ گرے (Golden / Sun Touch Grey)",
       "gender": "سب کے لیے",
       "condition": "نیا",
       "stock": "موجود ہے",
@@ -4025,11 +4025,11 @@
     "specs": {
       "code": "S-221",
       "brand": "Premium Protective",
-      "color": "کالا (B2 Black)",
+      "color": "بلیک (B2 Black)",
       "gender": "سب کے لیے",
       "condition": "نیا",
       "stock": "موجود ہے",
-      "lensColor": "کالا (B2 Black)",
+      "lensColor": "بلیک (B2 Black)",
       "uv": "100% UV Protection",
       "shape": "پروٹیکٹو",
       "subcat": "پروٹیکٹو",
@@ -4052,11 +4052,11 @@
     "specs": {
       "code": "S-222",
       "brand": "Premium Protective",
-      "color": "کالا (B2 Black)",
+      "color": "بلیک (B2 Black)",
       "gender": "سب کے لیے",
       "condition": "نیا",
       "stock": "موجود ہے",
-      "lensColor": "کالا (B2 Black)",
+      "lensColor": "بلیک (B2 Black)",
       "uv": "100% UV Protection",
       "shape": "پروٹیکٹو",
       "subcat": "پروٹیکٹو",
@@ -4079,11 +4079,11 @@
     "specs": {
       "code": "S-223",
       "brand": "Premium Protective",
-      "color": "کالا (B2 Black)",
+      "color": "بلیک (B2 Black)",
       "gender": "سب کے لیے",
       "condition": "نیا",
       "stock": "موجود ہے",
-      "lensColor": "کالا (B2 Black)",
+      "lensColor": "بلیک (B2 Black)",
       "uv": "100% UV Protection",
       "shape": "پروٹیکٹو",
       "subcat": "پروٹیکٹو",
@@ -4158,11 +4158,11 @@
     "specs": {
       "code": "S-226",
       "brand": "Premium Quality",
-      "color": "کالا (B2 Black)",
+      "color": "بلیک (B2 Black)",
       "gender": "سب کے لیے",
       "condition": "نیا",
       "stock": "موجود ہے",
-      "lensColor": "کالا (B2 Black)",
+      "lensColor": "بلیک (B2 Black)",
       "uv": "100% UV Protection",
       "shape": "اسٹائلش",
       "subcat": "اسٹائلش",
