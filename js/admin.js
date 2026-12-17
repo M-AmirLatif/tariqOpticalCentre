@@ -274,7 +274,7 @@
         }
       }
 
-      // Auto-sync any missing products from products.json into Supabase (e.g. CL-213, CL-214)
+      // Auto-sync any missing products from products.json into Supabase (e.g. CL-213, CL-214, S-215..S-227)
       if (currentUser) {
         try {
           const res = await fetch('products.json?v=' + Date.now());
@@ -283,8 +283,10 @@
             const existingCodes = new Set(allProducts.map(p => p.code));
             const missing = jsonProducts.filter(jp => !existingCodes.has(jp.code));
             if (missing.length > 0) {
+              let nextId = allProducts.reduce((m, p) => Math.max(m, Number(p.id) || 0), 0) + 1;
               for (const mp of missing) {
                 const rec = {
+                  id: nextId++,
                   code: mp.code,
                   cat: mp.cat,
                   type: mp.type || '',
@@ -992,10 +994,6 @@
     });
   }
 
-  prodInStock.addEventListener('change', () => {
-    modalStockLabel.textContent = prodInStock.checked ? 'موجود ہے' : 'پوشیدہ';
-  });
-
   // Image Upload handler
   imageUploadWrapper.addEventListener('click', () => prodImageFile.click());
   prodImageFile.addEventListener('change', (e) => {
@@ -1104,6 +1102,15 @@
         if (error) throw error;
         showToast('پروڈکٹ کامیابی سے اپڈیٹ ہو گئی!', 'success');
       } else {
+        const { data: maxRow } = await supabaseClient
+          .from('products')
+          .select('id')
+          .order('id', { ascending: false })
+          .limit(1);
+        const dbMaxId = (maxRow && maxRow[0] && Number(maxRow[0].id)) || 0;
+        const localMaxId = allProducts.reduce((m, p) => Math.max(m, Number(p.id) || 0), 0);
+        productPayload.id = Math.max(dbMaxId, localMaxId) + 1;
+
         const { error } = await supabaseClient
           .from('products')
           .insert([productPayload]);
