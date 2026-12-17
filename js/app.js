@@ -1230,6 +1230,71 @@
     window.open(url, '_blank');
   }
 
+  function buildWhatsAppOrderMessage(customerName, customerPhone, customerAddress, customerNote) {
+    const orderDate = new Date().toLocaleString('en-PK', {
+      day: '2-digit',
+      month: 'short',
+      year: 'numeric',
+      hour: '2-digit',
+      minute: '2-digit'
+    });
+
+    let msg = `السلام علیکم! میں طارق آپٹیکل سنٹر سے آرڈر کرنا چاہتا ہوں۔\n`;
+    msg += `📅 آرڈر کی تاریخ: ${orderDate}\n\n`;
+
+    let totalNumeric = 0;
+    let hasUnpriced = false;
+
+    if (state.cart.length > 0) {
+      msg += `🛒 منتخب مصنوعات:\n`;
+      state.cart.forEach((item, index) => {
+        const lineNum = index + 1;
+        const code = item.code || 'N/A';
+        const color = item.specs?.color || 'معیاری';
+        const size = item.specs?.size || item.specs?.shape || item.specs?.coating || '';
+        const linePrice = item.price > 0 ? (item.price * item.qty) : 0;
+        if (item.price > 0) {
+          totalNumeric += linePrice;
+        } else {
+          hasUnpriced = true;
+        }
+
+        msg += `${lineNum}. ${item.name} – کوڈ ${code}\n`;
+        msg += `   فریم کلر: ${color}${size ? ` | تفصیل: ${size}` : ''}\n`;
+        if (item.price > 0) {
+          msg += `   تعداد: ${item.qty} × Rs ${item.price.toLocaleString('en-US')} = Rs ${linePrice.toLocaleString('en-US')}\n\n`;
+        } else {
+          msg += `   تعداد: ${item.qty} (قیمت رابطہ پر طے ہوگی)\n\n`;
+        }
+      });
+
+      msg += `------------------------------\n`;
+      if (totalNumeric > 0) {
+        msg += `💰 کل رقم: Rs ${totalNumeric.toLocaleString('en-US')}${hasUnpriced ? ' (+ بغیر قیمت والے آئٹمز کی قیمت رابطہ پر)' : ''}\n`;
+      } else {
+        msg += `💰 کل رقم: رابطہ پر طے ہوگی\n`;
+      }
+    } else {
+      msg += `(گاہک نے فریم و لینز کے انتخاب اور مشورے کے لیے نسخہ / کارڈ منسلک کیا ہے)\n`;
+    }
+
+    if (state.prescriptionImage) {
+      const fileName = state.prescriptionFile?.name ? ` (${state.prescriptionFile.name})` : '';
+      msg += `------------------------------\n`;
+      msg += `📋 آنکھوں کا کارڈ / نسخہ: منسلک ہے${fileName} — تصویر واٹس ایپ چیٹ میں ساتھ بھیجی جا رہی ہے\n`;
+    }
+
+    msg += `------------------------------\n`;
+    msg += `👤 نام: ${customerName}\n`;
+    msg += `📞 فون: ${customerPhone}\n`;
+    msg += `📍 پتہ: ${customerAddress}\n`;
+    if (customerNote) {
+      msg += `📝 نوٹ: ${customerNote}\n`;
+    }
+
+    return msg;
+  }
+
   // Order Submission & WhatsApp Pre-filled URL Generation
   function handleOrderSubmit(e) {
     e.preventDefault();
@@ -1279,65 +1344,12 @@
 
     if (!isValid) return;
 
-    // Build the formatted WhatsApp order message
-    // Layout Requirement:
-    // السلام علیکم! میں طارق آپٹیکل سنٹر سے آرڈر کرنا چاہتا ہوں۔
-    // 1. فریم – کوڈ F-101
-    //    رنگ: کالا | سائز: 52-18-140
-    //    تعداد: 2 × Rs 1500 = Rs 3000
-    // ...
-    // کل رقم: Rs <total>
-    // نام: ... / فون: ... / پتہ: ... / نوٹ: ...
-
-    let msg = `السلام علیکم! میں طارق آپٹیکل سنٹر سے آرڈر کرنا چاہتا ہوں۔\n\n`;
-
-    let totalNumeric = 0;
-    let hasUnpriced = false;
-
-    if (state.cart.length > 0) {
-      state.cart.forEach((item, index) => {
-        const lineNum = index + 1;
-        const code = item.code || 'N/A';
-        const color = item.specs?.color || 'عام';
-        const size = item.specs?.size || item.specs?.shape || item.specs?.coating || '';
-        const linePrice = item.price > 0 ? (item.price * item.qty) : 0;
-        if (item.price > 0) {
-          totalNumeric += linePrice;
-        } else {
-          hasUnpriced = true;
-        }
-
-        msg += `${lineNum}. ${item.name} – کوڈ ${code}\n`;
-        msg += `   فریم کلر: ${color}${size ? ` | تفصیل: ${size}` : ''}\n`;
-        if (item.price > 0) {
-          msg += `   تعداد: ${item.qty} × Rs ${item.price} = Rs ${linePrice}\n\n`;
-        } else {
-          msg += `   تعداد: ${item.qty} (قیمت رابطہ پر طے ہوگی)\n\n`;
-        }
-      });
-
-      msg += `------------------------------\n`;
-      if (totalNumeric > 0) {
-        msg += `کل رقم: Rs ${totalNumeric}${hasUnpriced ? ' (+ بغیر قیمت والے آئٹمز کی قیمت رابطہ پر)' : ''}\n`;
-      } else {
-        msg += `کل رقم: رابطہ پر طے ہوگی\n`;
-      }
-    } else {
-      msg += `(گاہک نے فریم و لینز کے انتخاب اور مشورے کے لیے نسخہ / کارڈ منسلک کیا ہے)\n`;
-    }
-
-    if (state.prescriptionImage) {
-      msg += `------------------------------\n`;
-      msg += `📋 آنکھوں کا کارڈ / نسخہ: منسلک تصویر ساتھ بھیجی جا رہی ہے\n`;
-      msg += `------------------------------\n`;
-    }
-
-    msg += `نام: ${nameInput.value.trim()}\n`;
-    msg += `فون: ${phoneInput.value.trim()}\n`;
-    msg += `پتہ: ${addressInput.value.trim()}\n`;
-    if (noteInput && noteInput.value.trim()) {
-      msg += `نوٹ: ${noteInput.value.trim()}\n`;
-    }
+    const msg = buildWhatsAppOrderMessage(
+      nameInput.value.trim(),
+      phoneInput.value.trim(),
+      addressInput.value.trim(),
+      noteInput ? noteInput.value.trim() : ''
+    );
 
     // Open WhatsApp
     const waUrl = `https://wa.me/${SHOP_CONFIG.whatsappNumber}?text=${encodeURIComponent(msg)}`;
@@ -1416,55 +1428,12 @@
 
     if (!isValid) return;
 
-    let msg = `السلام علیکم! میں طارق آپٹیکل سنٹر سے آرڈر کرنا چاہتا ہوں۔\n\n`;
-
-    let totalNumeric = 0;
-    let hasUnpriced = false;
-
-    if (state.cart.length > 0) {
-      state.cart.forEach((item, index) => {
-        const lineNum = index + 1;
-        const code = item.code || 'N/A';
-        const color = item.specs?.color || 'عام';
-        const size = item.specs?.size || item.specs?.shape || item.specs?.coating || '';
-        const linePrice = item.price > 0 ? (item.price * item.qty) : 0;
-        if (item.price > 0) {
-          totalNumeric += linePrice;
-        } else {
-          hasUnpriced = true;
-        }
-
-        msg += `${lineNum}. ${item.name} – کوڈ ${code}\n`;
-        msg += `   فریم کلر: ${color}${size ? ` | تفصیل: ${size}` : ''}\n`;
-        if (item.price > 0) {
-          msg += `   تعداد: ${item.qty} × Rs ${item.price} = Rs ${linePrice}\n\n`;
-        } else {
-          msg += `   تعداد: ${item.qty} (قیمت رابطہ پر طے ہوگی)\n\n`;
-        }
-      });
-
-      msg += `------------------------------\n`;
-      if (totalNumeric > 0) {
-        msg += `کل رقم: Rs ${totalNumeric}${hasUnpriced ? ' (+ بغیر قیمت والے آئٹمز کی قیمت رابطہ پر)' : ''}\n`;
-      } else {
-        msg += `کل رقم: رابطہ پر طے ہوگی\n`;
-      }
-    } else {
-      msg += `(گاہک نے فریم و لینز کے انتخاب اور مشورے کے لیے نسخہ / کارڈ منسلک کیا ہے)\n`;
-    }
-
-    if (state.prescriptionImage) {
-      msg += `------------------------------\n`;
-      msg += `📋 آنکھوں کا کارڈ / نسخہ: منسلک تصویر ساتھ بھیجی جا رہی ہے\n`;
-      msg += `------------------------------\n`;
-    }
-
-    msg += `نام: ${nameInput.value.trim()}\n`;
-    msg += `فون: ${phoneInput.value.trim()}\n`;
-    msg += `پتہ: ${addressInput.value.trim()}\n`;
-    if (noteInput && noteInput.value.trim()) {
-      msg += `نوٹ: ${noteInput.value.trim()}\n`;
-    }
+    const msg = buildWhatsAppOrderMessage(
+      nameInput.value.trim(),
+      phoneInput.value.trim(),
+      addressInput.value.trim(),
+      noteInput ? noteInput.value.trim() : ''
+    );
 
     const waUrl = `https://wa.me/${SHOP_CONFIG.whatsappNumber}?text=${encodeURIComponent(msg)}`;
 

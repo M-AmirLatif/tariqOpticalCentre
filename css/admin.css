@@ -620,7 +620,7 @@ textarea.form-control {
 }
 
 .quick-price-input {
-  width: 90px;
+  width: 78px;
   padding: 0.25rem 0.45rem;
   background: var(--bg-input);
   border: 1px solid var(--gold);
@@ -628,6 +628,63 @@ textarea.form-control {
   color: #fff;
   font-size: 0.85rem;
   text-align: center;
+  transition: var(--transition);
+}
+
+.quick-price-input[readonly] {
+  border-color: var(--border-color);
+  background: rgba(9, 23, 34, 0.55);
+  color: var(--text-main);
+  cursor: default;
+}
+
+.price-edit-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.btn-price-mini {
+  width: 26px;
+  height: 26px;
+  padding: 0;
+  border-radius: var(--radius-sm);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.78rem;
+  cursor: pointer;
+  border: 1px solid var(--border-color);
+  background: var(--bg-card);
+  color: var(--text-main);
+  transition: var(--transition);
+}
+
+.btn-price-mini:hover {
+  border-color: var(--gold);
+  background: var(--bg-hover);
+}
+
+.btn-price-save {
+  border-color: var(--emerald-border);
+  background: var(--emerald-bg);
+  color: var(--emerald);
+}
+
+.btn-price-save:hover {
+  background: var(--emerald);
+  color: #fff;
+}
+
+.btn-price-cancel {
+  border-color: var(--rose-border);
+  background: var(--rose-bg);
+  color: var(--rose);
+}
+
+.btn-price-cancel:hover {
+  background: var(--rose);
+  color: #fff;
 }
 
 /* Stock Status Badge Button */
@@ -668,6 +725,12 @@ textarea.form-control {
   color: #fff;
 }
 
+html.modal-open,
+body.modal-open {
+  overflow: hidden !important;
+  overscroll-behavior: none !important;
+}
+
 /* Modals */
 .modal-backdrop {
   position: fixed;
@@ -685,6 +748,7 @@ textarea.form-control {
   z-index: 1000;
   padding: 1rem;
   box-sizing: border-box;
+  overscroll-behavior: contain;
 }
 
 .modal-backdrop.open {
@@ -699,6 +763,7 @@ textarea.form-control {
   max-width: 650px;
   max-height: 90vh;
   overflow-y: auto;
+  overscroll-behavior: contain;
   box-shadow: var(--shadow-lg);
   animation: modalFadeIn 0.25s ease-out;
   margin: auto;

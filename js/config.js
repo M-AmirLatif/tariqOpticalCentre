@@ -211,6 +211,7 @@ const SHOP_CONFIG = {
 };
 
 // فریزر تاکہ غیر ارادی تبدیلی نہ ہو
+window.SHOP_CONFIG = SHOP_CONFIG;
 if (typeof Object.freeze === 'function') {
   Object.freeze(SHOP_CONFIG);
 }

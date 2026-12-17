@@ -129,6 +129,8 @@
 
   // ==================== AUTHENTICATION ====================
 
+  let isDashboardVisible = false;
+
   async function checkAuthSession() {
     if (!supabaseClient) return;
 
@@ -142,8 +144,12 @@
         showLoginScreen();
       }
 
-      // Listen for auth state changes
-      supabaseClient.auth.onAuthStateChange((_event, session) => {
+      // Listen for auth state changes (ignore periodic TOKEN_REFRESHED / focus events when already open)
+      supabaseClient.auth.onAuthStateChange((event, session) => {
+        if (event === 'TOKEN_REFRESHED' || (isDashboardVisible && session && session.user && currentUser && session.user.id === currentUser.id)) {
+          if (session && session.user) currentUser = session.user;
+          return;
+        }
         if (session && session.user) {
           currentUser = session.user;
           showDashboard();
@@ -203,6 +209,7 @@
   // ==================== SCREEN NAVIGATION ====================
 
   function showLoginScreen() {
+    isDashboardVisible = false;
     if (loginSection) loginSection.style.display = 'flex';
     if (dashboardSection) dashboardSection.style.display = 'none';
     if (userBadge) userBadge.style.display = 'none';
@@ -210,6 +217,7 @@
   }
 
   function showDashboard() {
+    isDashboardVisible = true;
     if (loginSection) loginSection.style.display = 'none';
     if (dashboardSection) dashboardSection.style.display = 'block';
 
@@ -468,11 +476,16 @@
             ${p.type ? `<span class="subcat-text">${escapeHtml(p.type)}</span>` : ''}
           </td>
 
-          <!-- Price with Quick Edit -->
+          <!-- Price with Inline Edit (✏️ Edit / 💾 Save / ✕ Cancel) -->
           <td class="cell-price">
             <div class="price-display">
               <span class="price-currency">Rs.</span>
-              <input type="number" class="quick-price-input" value="${p.price || 0}" min="0" onchange="quickUpdatePrice(${p.id}, this.value)" title="قیمت تبدیل کر کے Enter دبائیں" />
+              <input type="text" inputmode="numeric" class="quick-price-input" value="${p.price || 0}" data-original-price="${p.price || 0}" readonly aria-label="قیمت" />
+              <div class="price-edit-actions">
+                <button type="button" class="btn-price-mini btn-price-edit" onclick="enableInlinePriceEdit(${p.id}, this)" title="قیمت تبدیل کریں">✏️</button>
+                <button type="button" class="btn-price-mini btn-price-save" onclick="requestInlinePriceSave(${p.id}, this)" title="محفوظ کریں" style="display: none;">💾</button>
+                <button type="button" class="btn-price-mini btn-price-cancel" onclick="cancelInlinePriceEdit(${p.id}, this)" title="منسوخ کریں" style="display: none;">✕</button>
+              </div>
             </div>
           </td>
 
@@ -534,7 +547,12 @@
               <div class="mp-price-group">
                 <span class="mp-price-label">قیمت:</span>
                 <span class="price-currency">Rs.</span>
-                <input type="number" class="quick-price-input" value="${p.price || 0}" min="0" onchange="quickUpdatePrice(${p.id}, this.value)" title="قیمت تبدیل کر کے Enter دبائیں" />
+                <input type="text" inputmode="numeric" class="quick-price-input" value="${p.price || 0}" data-original-price="${p.price || 0}" readonly aria-label="قیمت" />
+                <div class="price-edit-actions">
+                  <button type="button" class="btn-price-mini btn-price-edit" onclick="enableInlinePriceEdit(${p.id}, this)" title="قیمت تبدیل کریں">✏️</button>
+                  <button type="button" class="btn-price-mini btn-price-save" onclick="requestInlinePriceSave(${p.id}, this)" title="محفوظ کریں" style="display: none;">💾</button>
+                  <button type="button" class="btn-price-mini btn-price-cancel" onclick="cancelInlinePriceEdit(${p.id}, this)" title="منسوخ کریں" style="display: none;">✕</button>
+                </div>
               </div>
 
               <button type="button" class="stock-toggle-btn ${p.in_stock ? 'in-stock' : 'out-of-stock'}" onclick="toggleProductStock(${p.id}, ${!p.in_stock})" title="اسٹیٹس تبدیل کرنے کے لیے کلک کریں">
@@ -558,74 +576,175 @@
     }
   }
 
+  // ==================== CONFIRMATION MODAL HELPER ====================
+
+  let pendingConfirmCallback = null;
+  let pendingCancelCallback = null;
+
+  function openActionConfirm({ title, icon, message, detail, confirmText, confirmClass, onConfirm, onCancel }) {
+    const modal = document.getElementById('confirmActionModal');
+    if (!modal) {
+      if (onConfirm) onConfirm();
+      return;
+    }
+    document.getElementById('confirmActionTitle').textContent = title || '⚠️ تبدیلی کی تصدیق';
+    document.getElementById('confirmActionIcon').textContent = icon || '❓';
+    document.getElementById('confirmActionMessage').textContent = message || 'کیا آپ واقعی یہ تبدیلی محفوظ کرنا چاہتے ہیں؟';
+    document.getElementById('confirmActionDetail').textContent = detail || '';
+
+    const btnConfirm = document.getElementById('btnConfirmAction');
+    btnConfirm.textContent = confirmText || 'ہاں، تصدیق کریں';
+    btnConfirm.className = `btn ${confirmClass || 'btn-primary'}`;
+
+    pendingConfirmCallback = onConfirm || null;
+    pendingCancelCallback = onCancel || null;
+    openModal(modal);
+  }
+
+  function closeActionConfirm(runCancel = false) {
+    const modal = document.getElementById('confirmActionModal');
+    if (modal) closeModal(modal);
+    const cancelCb = pendingCancelCallback;
+    pendingConfirmCallback = null;
+    pendingCancelCallback = null;
+    if (runCancel && typeof cancelCb === 'function') {
+      cancelCb();
+    }
+  }
+
   // ==================== INLINE ACTIONS ====================
 
-  window.toggleProductStock = async function (id, newInStock) {
-    if (!supabaseClient) return;
+  window.enableInlinePriceEdit = function (id, btnEl) {
+    const wrapper = btnEl.closest('.price-display, .mp-price-group');
+    if (!wrapper) return;
+    const input = wrapper.querySelector('.quick-price-input');
+    const editBtn = wrapper.querySelector('.btn-price-edit');
+    const saveBtn = wrapper.querySelector('.btn-price-save');
+    const cancelBtn = wrapper.querySelector('.btn-price-cancel');
 
-    try {
-      const stockText = newInStock ? 'موجود ہے' : 'ختم ہے';
-
-      const { error } = await supabaseClient
-        .from('products')
-        .update({
-          in_stock: newInStock,
-          stock: stockText
-        })
-        .eq('id', id);
-
-      if (error) throw error;
-
-      // Update local state
-      const prod = allProducts.find(p => p.id === id);
-      if (prod) {
-        prod.in_stock = newInStock;
-        prod.stock = stockText;
-      }
-
-      updateMetrics();
-
-      // Update UI row class without full re-render
-      const tr = document.querySelector(`tr[data-id="${id}"]`);
-      if (tr) {
-        if (newInStock) {
-          tr.classList.remove('out-of-stock-row');
-        } else {
-          tr.classList.add('out-of-stock-row');
-        }
-        const btn = tr.querySelector('.stock-toggle-btn');
-        if (btn) {
-          btn.className = `stock-toggle-btn ${newInStock ? 'in-stock' : 'out-of-stock'}`;
-          btn.innerHTML = newInStock ? '🟢 موجود ہے' : '🔴 پوشیدہ';
-          btn.setAttribute('onclick', `toggleProductStock(${id}, ${!newInStock})`);
-        }
-      }
-
-      // Update mobile card class without full re-render
-      const card = document.querySelector(`.mobile-product-card[data-id="${id}"]`);
-      if (card) {
-        if (newInStock) {
-          card.classList.remove('out-of-stock-card');
-        } else {
-          card.classList.add('out-of-stock-card');
-        }
-        const cardBtn = card.querySelector('.stock-toggle-btn');
-        if (cardBtn) {
-          cardBtn.className = `stock-toggle-btn ${newInStock ? 'in-stock' : 'out-of-stock'}`;
-          cardBtn.innerHTML = newInStock ? '🟢 موجود ہے' : '🔴 پوشیدہ';
-          cardBtn.setAttribute('onclick', `toggleProductStock(${id}, ${!newInStock})`);
-        }
-      }
-
-      showToast(`پروڈکٹ کا اسٹیٹس اب "${newInStock ? 'دستیاب / ظاہر' : 'پوشیدہ / ختم'}" کر دیا گیا ہے۔`, 'success');
-    } catch (err) {
-      console.error('Toggle stock error:', err);
-      showToast('اسٹاک اسٹیٹس تبدیل کرنے میں خرابی: ' + err.message, 'error');
-      loadProducts(); // revert on error
+    if (input) {
+      input.readOnly = false;
+      input.focus();
+      input.select();
     }
+    if (editBtn) editBtn.style.display = 'none';
+    if (saveBtn) saveBtn.style.display = 'inline-flex';
+    if (cancelBtn) cancelBtn.style.display = 'inline-flex';
   };
 
-  window.quickUpdatePrice = async function (id, newPriceVal) {
+  window.cancelInlinePriceEdit = function (id, btnEl) {
+    const wrapper = btnEl ? btnEl.closest('.price-display, .mp-price-group') : null;
+    const containers = wrapper ? [wrapper] : Array.from(document.querySelectorAll(`[data-id="${id}"]`));
+
+    containers.forEach(c => {
+      const input = c.querySelector('.quick-price-input');
+      const editBtn = c.querySelector('.btn-price-edit');
+      const saveBtn = c.querySelector('.btn-price-save');
+      const cancelBtn = c.querySelector('.btn-price-cancel');
+
+      if (input) {
+        input.value = input.getAttribute('data-original-price') || '0';
+        input.readOnly = true;
+      }
+      if (editBtn) editBtn.style.display = 'inline-flex';
+      if (saveBtn) saveBtn.style.display = 'none';
+      if (cancelBtn) cancelBtn.style.display = 'none';
+    });
+  };
+
+  window.requestInlinePriceSave = function (id, btnEl) {
+    const wrapper = btnEl.closest('.price-display, .mp-price-group');
+    if (!wrapper) return;
+    const input = wrapper.querySelector('.quick-price-input');
+    if (!input) return;
+
+    const raw = input.value.replace(/[^0-9.]/g, '').trim();
+    const price = parseFloat(raw);
+    const oldPrice = input.getAttribute('data-original-price') || '0';
+    const prod = allProducts.find(p => p.id === id);
+
+    if (isNaN(price) || price < 0) {
+      showToast('براہ کرم درست قیمت درج کریں۔', 'error');
+      return;
+    }
+
+    openActionConfirm({
+      title: '💰 قیمت تبدیل کرنے کی تصدیق',
+      icon: '💰',
+      message: `کیا آپ واقعی "${prod ? prod.code : id}" کی قیمت تبدیل کرنا چاہتے ہیں؟`,
+      detail: `پرانی قیمت: Rs. ${Number(oldPrice).toLocaleString()}  ←  نئی قیمت: Rs. ${price.toLocaleString()}`,
+      confirmText: 'ہاں، قیمت محفوظ کریں',
+      onConfirm: () => window.quickUpdatePrice(id, price, btnEl),
+      onCancel: () => window.cancelInlinePriceEdit(id, btnEl)
+    });
+  };
+
+  window.toggleProductStock = function (id, newInStock) {
+    if (!supabaseClient) return;
+    const prod = allProducts.find(p => p.id === id);
+    const statusLabel = newInStock ? '🟢 موجود ہے (ظاہر)' : '🔴 پوشیدہ / ختم';
+
+    openActionConfirm({
+      title: '📦 اسٹاک اسٹیٹس تبدیل کرنے کی تصدیق',
+      icon: newInStock ? '🟢' : '🔴',
+      message: `کیا آپ واقعی "${prod ? prod.code + ' (' + prod.name + ')' : id}" کا اسٹاک اسٹیٹس تبدیل کرنا چاہتے ہیں؟`,
+      detail: `نیا اسٹیٹس: ${statusLabel}`,
+      confirmText: 'ہاں، تبدیل کریں',
+      confirmClass: newInStock ? 'btn-success' : 'btn-danger',
+      onConfirm: async () => {
+        try {
+          const stockText = newInStock ? 'موجود ہے' : 'ختم ہے';
+
+          const { error } = await supabaseClient
+            .from('products')
+            .update({
+              in_stock: newInStock,
+              stock: stockText
+            })
+            .eq('id', id);
+
+          if (error) throw error;
+
+          if (prod) {
+            prod.in_stock = newInStock;
+            prod.stock = stockText;
+          }
+
+          updateMetrics();
+
+          const tr = document.querySelector(`tr[data-id="${id}"]`);
+          if (tr) {
+            tr.classList.toggle('out-of-stock-row', !newInStock);
+            const btn = tr.querySelector('.stock-toggle-btn');
+            if (btn) {
+              btn.className = `stock-toggle-btn ${newInStock ? 'in-stock' : 'out-of-stock'}`;
+              btn.innerHTML = newInStock ? '🟢 موجود ہے' : '🔴 پوشیدہ';
+              btn.setAttribute('onclick', `toggleProductStock(${id}, ${!newInStock})`);
+            }
+          }
+
+          const card = document.querySelector(`.mobile-product-card[data-id="${id}"]`);
+          if (card) {
+            card.classList.toggle('out-of-stock-card', !newInStock);
+            const cardBtn = card.querySelector('.stock-toggle-btn');
+            if (cardBtn) {
+              cardBtn.className = `stock-toggle-btn ${newInStock ? 'in-stock' : 'out-of-stock'}`;
+              cardBtn.innerHTML = newInStock ? '🟢 موجود ہے' : '🔴 پوشیدہ';
+              cardBtn.setAttribute('onclick', `toggleProductStock(${id}, ${!newInStock})`);
+            }
+          }
+
+          showToast(`پروڈکٹ کا اسٹیٹس اب "${newInStock ? 'دستیاب / ظاہر' : 'پوشیدہ / ختم'}" کر دیا گیا ہے۔`, 'success');
+        } catch (err) {
+          console.error('Toggle stock error:', err);
+          showToast('اسٹاک اسٹیٹس تبدیل کرنے میں خرابی: ' + err.message, 'error');
+          loadProducts();
+        }
+      }
+    });
+  };
+
+  window.quickUpdatePrice = async function (id, newPriceVal, btnEl) {
     if (!supabaseClient) return;
 
     const price = parseFloat(newPriceVal);
@@ -645,15 +764,26 @@
       const prod = allProducts.find(p => p.id === id);
       if (prod) prod.price = price;
 
-      // Sync both desktop and mobile price inputs
+      // Sync both desktop and mobile price inputs & lock back to readonly
       document.querySelectorAll(`[data-id="${id}"] .quick-price-input`).forEach(input => {
         input.value = price;
+        input.setAttribute('data-original-price', price);
+        input.readOnly = true;
+      });
+      document.querySelectorAll(`[data-id="${id}"]`).forEach(row => {
+        const editBtn = row.querySelector('.btn-price-edit');
+        const saveBtn = row.querySelector('.btn-price-save');
+        const cancelBtn = row.querySelector('.btn-price-cancel');
+        if (editBtn) editBtn.style.display = 'inline-flex';
+        if (saveBtn) saveBtn.style.display = 'none';
+        if (cancelBtn) cancelBtn.style.display = 'none';
       });
 
       showToast(`قیمت کامیابی سے Rs. ${price.toLocaleString()} اپڈیٹ ہو گئی ہے۔`, 'success');
     } catch (err) {
       console.error('Quick price update error:', err);
       showToast('قیمت اپڈیٹ کرنے میں خرابی: ' + err.message, 'error');
+      window.cancelInlinePriceEdit(id, btnEl);
     }
   };
 
@@ -881,8 +1011,35 @@
     }
   });
 
-  productForm.addEventListener('submit', async (e) => {
+  productForm.addEventListener('submit', (e) => {
     e.preventDefault();
+    if (!supabaseClient) return;
+
+    const rawPrice = prodPrice.value.replace(/[^0-9.]/g, '').trim();
+    const parsedPrice = parseFloat(rawPrice);
+    if (isNaN(parsedPrice) || parsedPrice < 0) {
+      showToast('براہ کرم درست قیمت درج کریں۔', 'error');
+      prodPrice.focus();
+      return;
+    }
+
+    const isEditing = !!prodFormId.value;
+    const code = prodCode.value.trim();
+    const name = prodName.value.trim();
+
+    openActionConfirm({
+      title: isEditing ? '✏️ پروڈکٹ اپڈیٹ کرنے کی تصدیق' : '➕ نیا پروڈکٹ شامل کرنے کی تصدیق',
+      icon: isEditing ? '✏️' : '➕',
+      message: isEditing
+        ? `کیا آپ واقعی "${code} (${name})" میں کی گئی تبدیلیاں محفوظ کرنا چاہتے ہیں؟`
+        : `کیا آپ واقعی نیا پروڈکٹ "${code} (${name})" شامل کرنا چاہتے ہیں؟`,
+      detail: `قیمت: Rs. ${parsedPrice.toLocaleString()}`,
+      confirmText: isEditing ? 'ہاں، اپڈیٹ کریں' : 'ہاں، شامل کریں',
+      onConfirm: () => executeProductSave(parsedPrice)
+    });
+  });
+
+  async function executeProductSave(parsedPrice) {
     if (!supabaseClient) return;
 
     const btnSave = document.getElementById('btnSaveProduct');
@@ -906,7 +1063,6 @@
 
         if (uploadError) {
           console.warn('Storage upload warning:', uploadError);
-          // If storage bucket isn't ready or failed, fallback to local path or keep existing
           if (!imgPath) imgPath = `images/${cat}s/${code.toLowerCase()}.webp`;
         } else {
           const { data: publicUrlData } = supabaseClient.storage
@@ -930,7 +1086,7 @@
         type: finalType,
         name: prodName.value.trim(),
         name_en: null,
-        price: parseFloat(prodPrice.value) || 0,
+        price: parsedPrice,
         gender: 'سب کے لیے',
         img: imgPath,
         stock: isInStock ? 'موجود ہے' : 'ختم ہے',
@@ -965,7 +1121,7 @@
       btnSave.disabled = false;
       btnSave.innerHTML = '<span>💾 محفوظ کریں</span>';
     }
-  });
+  }
 
   // ==================== DELETE PRODUCT ====================
 
@@ -1030,6 +1186,25 @@
       });
     });
 
+    // General Confirmation Modal handlers
+    const btnConfirmAction = document.getElementById('btnConfirmAction');
+    const btnCancelAction = document.getElementById('btnCancelAction');
+    const btnCloseConfirmAction = document.getElementById('btnCloseConfirmAction');
+
+    if (btnConfirmAction) {
+      btnConfirmAction.addEventListener('click', () => {
+        const cb = pendingConfirmCallback;
+        closeActionConfirm(false);
+        if (typeof cb === 'function') cb();
+      });
+    }
+    if (btnCancelAction) {
+      btnCancelAction.addEventListener('click', () => closeActionConfirm(true));
+    }
+    if (btnCloseConfirmAction) {
+      btnCloseConfirmAction.addEventListener('click', () => closeActionConfirm(true));
+    }
+
     // Close modal handlers
     document.querySelectorAll('.close-modal-btn').forEach(btn => {
       btn.addEventListener('click', () => {
@@ -1037,16 +1212,33 @@
       });
     });
 
-    // Close modal on backdrop click
+    // Close modal on backdrop click & lock backdrop scroll
     document.querySelectorAll('.modal-backdrop').forEach(modal => {
       modal.addEventListener('click', (e) => {
-        if (e.target === modal) closeModal(modal);
+        if (e.target === modal) {
+          if (modal.id === 'confirmActionModal') {
+            closeActionConfirm(true);
+          } else {
+            closeModal(modal);
+          }
+        }
       });
+      modal.addEventListener('wheel', (e) => {
+        if (e.target === modal) e.preventDefault();
+      }, { passive: false });
+      modal.addEventListener('touchmove', (e) => {
+        if (e.target === modal) e.preventDefault();
+      }, { passive: false });
     });
 
     // Escape key closes modals
     window.addEventListener('keydown', (e) => {
       if (e.key === 'Escape') {
+        const confirmModal = document.getElementById('confirmActionModal');
+        if (confirmModal && confirmModal.classList.contains('open')) {
+          closeActionConfirm(true);
+          return;
+        }
         document.querySelectorAll('.modal-backdrop.open').forEach(m => closeModal(m));
       }
     });
@@ -1057,13 +1249,17 @@
   function openModal(modal) {
     if (!modal) return;
     modal.classList.add('open');
-    document.body.style.overflow = 'hidden';
+    document.documentElement.classList.add('modal-open');
+    document.body.classList.add('modal-open');
   }
 
   function closeModal(modal) {
     if (!modal) return;
     modal.classList.remove('open');
-    document.body.style.overflow = '';
+    if (document.querySelectorAll('.modal-backdrop.open').length === 0) {
+      document.documentElement.classList.remove('modal-open');
+      document.body.classList.remove('modal-open');
+    }
   }
 
   function showToast(message, type = 'success') {

@@ -16,7 +16,7 @@
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
   <!-- Admin Styles -->
-  <link rel="stylesheet" href="css/admin.css?v=20261124_1545" />
+  <link rel="stylesheet" href="css/admin.css?v=20261217_2045" />
 </head>
 <body>
 
@@ -301,7 +301,7 @@
 
             <div class="form-group">
               <label for="prodPrice">قیمت (Price in PKR) *</label>
-              <input type="number" id="prodPrice" class="form-control ltr-text" placeholder="2250" min="0" required />
+              <input type="text" inputmode="numeric" id="prodPrice" class="form-control ltr-text" placeholder="2250" required />
             </div>
 
             <div class="form-group">
@@ -380,11 +380,30 @@
     </div>
   </div>
 
+  <!-- 3. General Action Confirmation Modal (Add / Update / Price / Stock) -->
+  <div id="confirmActionModal" class="modal-backdrop">
+    <div class="modal-content" style="max-width: 440px; text-align: center;">
+      <div class="modal-header">
+        <h3 id="confirmActionTitle" style="color: var(--gold);">⚠️ تبدیلی کی تصدیق</h3>
+        <button type="button" class="btn btn-secondary btn-sm" id="btnCloseConfirmAction">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div id="confirmActionIcon" style="font-size: 2.6rem; margin-bottom: 0.5rem;">❓</div>
+        <p id="confirmActionMessage" style="font-size: 0.95rem; margin-bottom: 0.5rem; color: var(--text-main);"></p>
+        <p id="confirmActionDetail" style="font-size: 0.82rem; color: var(--gold);"></p>
+      </div>
+      <div class="modal-footer" style="justify-content: center;">
+        <button type="button" class="btn btn-secondary" id="btnCancelAction">منسوخ کریں</button>
+        <button type="button" id="btnConfirmAction" class="btn btn-primary">ہاں، تصدیق کریں</button>
+      </div>
+    </div>
+  </div>
+
   <!-- Toast Container -->
   <div id="toastContainer" class="toast-container"></div>
 
   <!-- Scripts -->
-  <script src="js/config.js?v=20261124_1515"></script>
-  <script src="js/admin.js?v=20261124_1515"></script>
+  <script src="js/config.js?v=20261217_2045"></script>
+  <script src="js/admin.js?v=20261217_2045"></script>
 </body>
 </html>
