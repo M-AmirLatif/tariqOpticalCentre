@@ -861,6 +861,8 @@
       { key: "powerRange", label: "پاور رینج (Power Range)", placeholder: "مثال: -0.50 To -8.00" },
       { key: "baseCurve", label: "بیس کرو (Base Curve)", placeholder: "مثال: 8.60 mm" },
       { key: "dia", label: "قطر (Dia)", placeholder: "مثال: 14.50 mm" },
+      { key: "cylinderPower", label: "سلنڈر پاور (Cyl - صرف ٹورک لینز کے لیے)", placeholder: "مثال: -0.50 To -4.00 Cyl" },
+      { key: "axis", label: "ایکسس (Axis - صرف ٹورک لینز کے لیے)", placeholder: "مثال: 10 To 180" },
       { key: "waterContent", label: "پانی کا تناسب (W.C)", placeholder: "مثال: 55%" },
       { key: "material", label: "میٹریل (Material)", placeholder: "مثال: سافٹ ہائیڈروجل" },
       { key: "schedule", label: "استعمال کی مدت (Schedule)", placeholder: "مثال: سالانہ, ہفتہ وار, ون ڈے" },
