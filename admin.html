@@ -271,6 +271,23 @@
         <input type="hidden" id="prodFormId" />
 
         <div class="modal-body">
+          <!-- Image Upload (First Field) -->
+          <div class="form-group">
+            <label>پروڈکٹ کی تصویر (Product Photo) *</label>
+            <div class="image-upload-wrapper" id="imageUploadWrapper" style="padding: 0.75rem;">
+              <input type="file" id="prodImageFile" accept="image/*" style="display: none;" />
+              <img id="modalImagePreview" class="image-preview" alt="Preview" style="max-height: 120px;" />
+              <div id="imagePlaceholder">
+                <span style="font-size: 1.8rem;">📸</span>
+                <p style="font-size: 0.85rem; color: var(--gold); margin-top: 0.25rem;">
+                  تصویر منتخب کرنے کے لیے یہاں کلک کریں
+                </p>
+                <span style="font-size: 0.725rem; color: var(--text-muted);">خودکار طور پر سپابیس میں اپلوڈ ہو جائے گی</span>
+              </div>
+            </div>
+            <input type="hidden" id="prodImageUrl" />
+          </div>
+
           <!-- Category & Subcategory -->
           <div class="form-row-2">
             <div class="form-group">
@@ -328,23 +345,6 @@
             <div id="dynamicSpecsContainer" class="form-row-2">
               <!-- Dynamically populated based on category -->
             </div>
-          </div>
-
-          <!-- Image Upload -->
-          <div class="form-group">
-            <label>پروڈکٹ کی تصویر (Product Photo) *</label>
-            <div class="image-upload-wrapper" id="imageUploadWrapper" style="padding: 0.75rem;">
-              <input type="file" id="prodImageFile" accept="image/*" style="display: none;" />
-              <img id="modalImagePreview" class="image-preview" alt="Preview" style="max-height: 110px;" />
-              <div id="imagePlaceholder">
-                <span style="font-size: 1.8rem;">📸</span>
-                <p style="font-size: 0.85rem; color: var(--gold); margin-top: 0.25rem;">
-                  تصویر منتخب کرنے کے لیے یہاں کلک کریں
-                </p>
-                <span style="font-size: 0.725rem; color: var(--text-muted);">خودکار طور پر سپابیس میں اپلوڈ ہو جائے گی</span>
-              </div>
-            </div>
-            <input type="hidden" id="prodImageUrl" />
           </div>
 
         </div>
