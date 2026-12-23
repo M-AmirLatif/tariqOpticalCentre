@@ -452,7 +452,7 @@
           <!-- Image -->
           <td class="cell-thumb">
             <div class="prod-thumb-wrapper" onclick="previewImage('${escapeHtml(p.img || '')}')">
-              <img src="${escapeHtml(p.img || 'images/frames/placeholder.webp')}" alt="${escapeHtml(p.name || '')}" class="prod-thumb" onerror="this.src='data:image/svg+xml,<svg xmlns=\\'http://www.w3.org/2000/svg\\' viewBox=\\'0 0 100 100\\'><rect fill=\\'%23112332\\' width=\\'100\\' height=\\'100\\'/><text y=\\'.9em\\' font-size=\\'90\\'>👓</text></svg>'" />
+              <img src="${escapeHtml(p.img || 'images/placeholder-glasses.svg')}" alt="${escapeHtml(p.name || '')}" class="prod-thumb" onerror="this.src='images/placeholder-glasses.svg'" />
             </div>
           </td>
 
@@ -526,7 +526,7 @@
           <div class="mobile-product-card ${isOutOfStock ? 'out-of-stock-card' : ''}" data-id="${p.id}">
             <div class="mp-body">
               <div class="mp-thumb-wrapper" onclick="previewImage('${escapeHtml(p.img || '')}')">
-                <img src="${escapeHtml(p.img || 'images/frames/placeholder.webp')}" alt="${escapeHtml(p.name || '')}" class="mp-thumb" onerror="this.src='data:image/svg+xml,<svg xmlns=\\'http://www.w3.org/2000/svg\\' viewBox=\\'0 0 100 100\\'><rect fill=\\'%23112332\\' width=\\'100\\' height=\\'100\\'/><text y=\\'.9em\\' font-size=\\'90\\'>👓</text></svg>'" />
+                <img src="${escapeHtml(p.img || 'images/placeholder-glasses.svg')}" alt="${escapeHtml(p.name || '')}" class="mp-thumb" onerror="this.src='images/placeholder-glasses.svg'" />
                 <span class="mp-zoom-hint">🔍</span>
               </div>
 
@@ -1147,7 +1147,7 @@
       }
 
       if (!imgPath) {
-        imgPath = `images/${cat === 'sun' ? 'sunglasses' : (cat + 's')}/placeholder.webp`;
+        imgPath = 'images/placeholder-glasses.svg';
       }
 
       const isEditing = !!prodFormId.value;
