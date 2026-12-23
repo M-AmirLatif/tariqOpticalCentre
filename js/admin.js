@@ -830,21 +830,55 @@
 
   const DYNAMIC_SPECS_FIELDS = {
     frame: [
-      { key: "size", label: "سائز (Size)", placeholder: "مثال: 52" },
+      { key: "brand", label: "برانڈ (Brand)", placeholder: "مثال: Marie Flower, TR90" },
+      { key: "color", label: "فریم کلر (Frame Color)", placeholder: "مثال: بلیک, گولڈن, براؤن" },
+      { key: "gender", label: "کس کے لیے (Gender)", type: "select", options: ["سب کے لیے", "مردانہ", "لیڈیز", "بچوں کے"] },
+      { key: "material", label: "میٹریل (Material)", placeholder: "مثال: TR90, میٹل, ایسیٹیٹ" },
+      { key: "shape", label: "شکل (Shape)", placeholder: "مثال: چوکور, گول, کیٹ آئی" },
+      { key: "size", label: "سائز (Size)", placeholder: "مثال: 52-18" },
       { key: "sideLength", label: "ڈنڈی لمبائی (Side Length)", placeholder: "مثال: 140" },
-      { key: "material", label: "میٹریل و کلر (Material & Color)", placeholder: "مثال: TR90 بلیک, میٹل گولڈن" }
+      { key: "weight", label: "وزن (Weight)", placeholder: "مثال: ہلکا اور لچکدار" },
+      { key: "flexible", label: "لچکدار (Flexible)", placeholder: "مثال: ہاں / نارمل" },
+      { key: "condition", label: "حالت (Condition)", placeholder: "نیا" },
+      { key: "note", label: "اضافی معلومات (Note)", placeholder: "مختصر تفصیل..." }
     ],
     sun: [
-      { key: "color", label: "فریم کلر (Frame Color)", placeholder: "مثال: B2 Black, Brown" },
-      { key: "uv", label: "تحفظ (UV Protection)", placeholder: "مثال: 100% UV Protection" }
+      { key: "brand", label: "برانڈ (Brand)", placeholder: "مثال: Gucci, Ray-Ban" },
+      { key: "color", label: "فریم کلر (Frame Color)", placeholder: "مثال: B2 Black, B2 Brown" },
+      { key: "gender", label: "کس کے لیے (Gender)", type: "select", options: ["سب کے لیے", "مردانہ", "لیڈیز", "بچوں کے"] },
+      { key: "lensColor", label: "شیشے کا کلر (Lens Color)", placeholder: "مثال: بلیک, براؤن, گرے" },
+      { key: "polarized", label: "پولرائزڈ (Polarized)", placeholder: "مثال: ہاں (UV400)" },
+      { key: "uv", label: "UV تحفظ (UV Protection)", placeholder: "100% UV Protection" },
+      { key: "frameMaterial", label: "فریم میٹریل (Material)", placeholder: "مثال: ایسیٹیٹ و میٹل" },
+      { key: "shape", label: "شکل (Shape)", placeholder: "مثال: پروٹیکٹو, اسٹائلش" },
+      { key: "size", label: "سائز (Size)", placeholder: "مثال: فری سائز" },
+      { key: "condition", label: "حالت (Condition)", placeholder: "نیا" },
+      { key: "note", label: "اضافی معلومات (Note)", placeholder: "مختصر تفصیل..." }
     ],
     contact: [
+      { key: "brand", label: "برانڈ (Brand)", placeholder: "مثال: Bella, Comfort, Pretty" },
+      { key: "color", label: "کلر / شیڈز (Color / Shades)", placeholder: "مثال: گرے, براؤن, ٹرانسپیرنٹ" },
       { key: "powerRange", label: "پاور رینج (Power Range)", placeholder: "مثال: -0.50 To -8.00" },
-      { key: "diaBc", label: "قطر و بیس کرو (B.C / Dia)", placeholder: "مثال: 8.60mm / 14.5mm" }
+      { key: "baseCurve", label: "بیس کرو (Base Curve)", placeholder: "مثال: 8.60 mm" },
+      { key: "dia", label: "قطر (Dia)", placeholder: "مثال: 14.50 mm" },
+      { key: "waterContent", label: "پانی کا تناسب (W.C)", placeholder: "مثال: 55%" },
+      { key: "material", label: "میٹریل (Material)", placeholder: "مثال: سافٹ ہائیڈروجل" },
+      { key: "schedule", label: "استعمال کی مدت (Schedule)", placeholder: "مثال: سالانہ, ہفتہ وار, ون ڈے" },
+      { key: "condition", label: "حالت (Condition)", placeholder: "نیا" },
+      { key: "note", label: "اضافی تفصیلات (Note)", placeholder: "مختصر تفصیل..." }
     ],
     lens: [
+      { key: "brand", label: "برانڈ (Brand)", placeholder: "مثال: World Vision" },
+      { key: "lensType", label: "قسم (Lens Type)", placeholder: "مثال: سنگل وژن, بائی فوکل" },
+      { key: "material", label: "میٹریل (Material)", placeholder: "مثال: پلاسٹک / گلاس" },
+      { key: "index", label: "انڈیکس (Index)", placeholder: "مثال: 1.56, 1.61" },
+      { key: "coating", label: "کوٹنگ (Coating)", placeholder: "مثال: ہارڈ کوٹنگ, بلو کٹ" },
       { key: "powerRange", label: "پاور کی حد (Power Range)", placeholder: "مثال: Plano to -6.00" },
-      { key: "coating", label: "کوٹنگ (Coating)", placeholder: "مثال: ہارڈ کوٹنگ, اینٹی اسکریچ" }
+      { key: "thickness", label: "موٹائی (Thickness)", placeholder: "مثال: پتلے / نارمل" },
+      { key: "pairNote", label: "پیکنگ (Pair Note)", placeholder: "مثال: مکمل جوڑا (2 شیشے)" },
+      { key: "gender", label: "کس کے لیے (Gender)", type: "select", options: ["سب کے لیے", "مردانہ", "لیڈیز", "بچوں کے"] },
+      { key: "condition", label: "حالت (Condition)", placeholder: "نیا" },
+      { key: "note", label: "اضافی معلومات (Note)", placeholder: "مختصر تفصیل..." }
     ]
   };
 
@@ -898,32 +932,72 @@
     specsCategoryTitle.textContent = catTitles[cat] || 'خصوصیات (Specs)';
 
     fields.forEach(item => {
-      const val = existingSpecs[item.key] || '';
+      let val = existingSpecs[item.key] || '';
+      // Auto-default condition to نیا for brand new products
+      if (!val && item.key === 'condition' && Object.keys(existingSpecs).length === 0) {
+        val = 'نیا';
+      }
+      // Map legacy diaBc into baseCurve / dia if present
+      if (!val && item.key === 'dia' && existingSpecs.diaBc) {
+        val = existingSpecs.diaBc;
+      }
+
       const div = document.createElement('div');
       div.className = 'form-group';
+      if (item.key === 'note') {
+        div.style.gridColumn = '1 / -1';
+      }
 
-      div.innerHTML = `
-        <label for="spec_${item.key}">${escapeHtml(item.label)}</label>
-        <input type="text" id="spec_${item.key}" class="form-control" name="spec_${item.key}" value="${escapeHtml(val)}" placeholder="${escapeHtml(item.placeholder || '')}" />
-      `;
+      if (item.type === 'select' && Array.isArray(item.options)) {
+        const optsHtml = item.options.map(opt => {
+          const selected = (val === opt || (!val && opt === 'سب کے لیے')) ? 'selected' : '';
+          return `<option value="${escapeHtml(opt)}" ${selected}>${escapeHtml(opt)}</option>`;
+        }).join('');
+        div.innerHTML = `
+          <label for="spec_${item.key}">${escapeHtml(item.label)}</label>
+          <select id="spec_${item.key}" class="form-control" name="spec_${item.key}">${optsHtml}</select>
+        `;
+      } else {
+        div.innerHTML = `
+          <label for="spec_${item.key}">${escapeHtml(item.label)}</label>
+          <input type="text" id="spec_${item.key}" class="form-control" name="spec_${item.key}" value="${escapeHtml(val)}" placeholder="${escapeHtml(item.placeholder || '')}" />
+        `;
+      }
 
       dynamicSpecsContainer.appendChild(div);
     });
   }
 
-  function collectSpecsFromForm(cat) {
+  function collectSpecsFromForm(cat, existingSpecs = {}) {
     const fields = DYNAMIC_SPECS_FIELDS[cat] || [];
-    const specs = {
-      code: prodCode.value.trim(),
-      stock: (prodInStock.value === 'true') ? 'موجود ہے' : 'ختم ہے'
-    };
+    const specs = Object.assign({}, existingSpecs);
+    const finalType = prodType.value === '__custom__' ? (prodTypeCustom.value.trim() || 'عام') : prodType.value;
+
+    specs.code = prodCode.value.trim();
+    specs.stock = (prodInStock.value === 'true') ? 'موجود ہے' : 'ختم ہے';
 
     fields.forEach(f => {
       const el = document.getElementById(`spec_${f.key}`);
       if (el) {
-        specs[f.key] = el.value.trim();
+        const v = el.value.trim();
+        if (v) {
+          specs[f.key] = v;
+        } else {
+          delete specs[f.key];
+        }
       }
     });
+
+    // Auto-fill shape/subcat from selected subcategory so Admin products match catalog cards
+    if ((cat === 'frame' || cat === 'sun') && !specs.shape && finalType) {
+      specs.shape = finalType;
+    }
+    if (cat === 'contact' && !specs.subcat && finalType) {
+      specs.subcat = finalType;
+    }
+    if (!specs.condition) {
+      specs.condition = 'نیا';
+    }
 
     return specs;
   }
@@ -1074,18 +1148,22 @@
         imgPath = `images/${cat === 'sun' ? 'sunglasses' : (cat + 's')}/placeholder.webp`;
       }
 
-      const specs = collectSpecsFromForm(cat);
       const isEditing = !!prodFormId.value;
+      const existingProd = isEditing ? allProducts.find(item => item.id === parseInt(prodFormId.value, 10)) : null;
+      const specs = collectSpecsFromForm(cat, existingProd ? (existingProd.specs || {}) : {});
       const finalType = prodType.value === '__custom__' ? (prodTypeCustom.value.trim() || 'عام') : prodType.value;
       const isInStock = prodInStock.value === 'true';
+      const resolvedGender = specs.gender || (existingProd && existingProd.gender) || 'سب کے لیے';
+      specs.gender = resolvedGender;
+
       const productPayload = {
         code,
         cat,
         type: finalType,
         name: prodName.value.trim(),
-        name_en: null,
+        name_en: existingProd ? (existingProd.name_en || null) : null,
         price: parsedPrice,
-        gender: 'سب کے لیے',
+        gender: resolvedGender,
         img: imgPath,
         stock: isInStock ? 'موجود ہے' : 'ختم ہے',
         in_stock: isInStock,
